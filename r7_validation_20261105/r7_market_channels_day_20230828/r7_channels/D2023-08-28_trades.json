@@ -1,0 +1,42 @@
+[
+ {
+  "symbol": "ADANIENT",
+  "side": "SELL",
+  "entry_price": 2445.4885,
+  "exit_price": 2458.2171,
+  "quantity": 6,
+  "entry_timestamp": "2023-08-28 09:41:00+05:30",
+  "exit_timestamp": "2023-08-28 09:45:00+05:30",
+  "reason": "stop",
+  "pnl": -76.37159999999949,
+  "costs": 13.5099698892,
+  "net_pnl": -89.88156988919948,
+  "trade_id": "trade-1",
+  "candidate_id": "candidate-90",
+  "bars_held": 4,
+  "entry_atr": 11.909987449199164,
+  "planned_entry_price": 2445.4885,
+  "planned_stop_price": 2458.7750474055615,
+  "planned_target_price": 2425.5586788916576,
+  "mfe_price": 2445.0,
+  "mae_price": 2450.9,
+  "mfe_r": 0.036766511651887164,
+  "mae_r": -0.4072916638776283,
+  "terminal_bar_excursion": "intrabar_order_unknown",
+  "mfe_pre_exit_bar_r": 0.036766511651887164,
+  "mae_pre_exit_bar_r": -0.4072916638776283,
+  "mfe_terminal_inclusive_r": 0.036766511651887164,
+  "mae_terminal_inclusive_r": -1.0771421320492667,
+  "terminal_inclusive_is_ohlc_bound": true,
+  "shadow_r_trajectory": {
+   "shadow_exit_timestamp": "2023-08-28 09:45:00+05:30",
+   "shadow_market_exit_price": 2458.7750474055615,
+   "shadow_exit_price": 2460.0044,
+   "shadow_exit_reason": "shadow_r_stop",
+   "shadow_exit_bars_held": 4,
+   "shadow_pnl": -87.09539999999924,
+   "shadow_costs": 13.513557000299999,
+   "shadow_net_pnl": -100.60895700029924
+  }
+ }
+]

@@ -43,7 +43,8 @@ class _StudiesTap:
 class R7EngineMixin:
     def __init__(self, *args, r7_configs, r7_dispatch_scale=0.01,
                  r7_allow_native_shorts=True, r7_decision_log_path=None,
-                 r7_decision_memory=5000, r7_adaptation_mode='off', **kwargs):
+                 r7_decision_memory=5000, r7_adaptation_mode='off', r7_channel_scores=None,
+                 r7_channel_weight=0.5, **kwargs):
         # Configs are explicit: selecting one symbol must not reallocate its entire bay.
         configs = {c.symbol: c for c in r7_configs}
         if len(configs) != len(r7_configs) or not configs or sum(c.budget_fraction for c in configs.values()) > 1 + 1e-12:
@@ -90,6 +91,15 @@ class R7EngineMixin:
         self._r7_exit_scope = False
         self.r7_normal_exit_state = {}
         self.r7_adaptation_mode = str(r7_adaptation_mode)
+        # Optional pre-open market-channel score per session date (r7_market_channels), blended
+        # into the signed dispatch term. None keeps the engine exactly as before.
+        if r7_channel_scores is not None:
+            r7_channel_weight = number(r7_channel_weight)
+            if not 0.0 < r7_channel_weight <= 1.0:
+                raise ValueError('r7_channel_weight must be in (0, 1]')
+            r7_channel_scores = {str(k)[:10]: clamp(number(float(v))) for k, v in dict(r7_channel_scores).items()}
+        self.r7_channel_scores = r7_channel_scores
+        self.r7_channel_weight = r7_channel_weight
         self.r7_adaptation = R7DynamicParameterAdapter(self.r7_adaptation_mode)
         self.r7_adaptation_enabled = self.r7_adaptation_mode != 'off'
         # Last native R5 snapshot version consumed; a snapshot is used at most once.
@@ -213,6 +223,11 @@ class R7EngineMixin:
         available = grid is not None
         # Signed NIFTY market direction (not capacity), normalized and bounded.
         dispatch = clamp(float(grid) / self.r7_dispatch_scale) if available else 0.0
+        if available and self.r7_channel_scores is not None:
+            channel = self.r7_channel_scores.get(ts[:10])
+            if channel is not None:
+                dispatch = clamp((1.0 - self.r7_channel_weight) * dispatch + self.r7_channel_weight * channel)
+                self.r7_gate_counts['CHANNEL_BLENDED_BARS'] += 1
         context = Context(self._r7_actual(symbol, bar.close), clamp(study), dispatch,
                           study_available=study_available, dispatch_available=available)
         reference, eligible = ctrl.prepare(bar, context)

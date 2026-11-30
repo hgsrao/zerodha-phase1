@@ -162,7 +162,14 @@ def run_quarter(job):
     if mode == "r7":
         from revision7_avr import Revision7Engine
         from revision7_avr.r7_state import default_configs
-        engine = Revision7Engine(symbols, r7_configs=default_configs(symbols), **kwargs)
+        extra = {}
+        if job.get("channels_dir"):
+            from revision7_avr.r7_market_channels import channel_scores
+            days = sorted({t.normalize() for f in data.values() for t in f["timestamp"].dt.tz_localize(None)})
+            scores, _ = channel_scores(job["channels_dir"], days)
+            extra = {"r7_channel_scores": {str(d.date()): float(v) for d, v in scores.dropna().items()},
+                     "r7_channel_weight": float(job.get("channel_weight", 0.5))}
+        engine = Revision7Engine(symbols, r7_configs=default_configs(symbols), **extra, **kwargs)
     else:
         engine = Revision2ExternalEngineOrchestrator(symbols, **kwargs)
     report = engine.run({s: data[s] for s in symbols}, warmup=warmup)
@@ -200,6 +207,8 @@ def run_quarter(job):
         "orders": {"entries": report.get("orders_submitted"), "exits": report.get("exit_orders_submitted"),
                    "fills": report.get("fills")},
         "exit_reasons": exits, "nifty_buy_and_hold_return": nifty_return,
+        "channels_dir": job.get("channels_dir"),
+        "r7_gate_counts": dict(getattr(engine, "r7_gate_counts", {}) or {}),
         "trades_sha256": _dig(trades), "seconds": round(time.time() - t0, 1),
         "data_identity": {s: _dig([str(f["timestamp"].iloc[0]), str(f["timestamp"].iloc[-1]), len(f),
                                    float(f["close"].sum())]) for s, f in sorted(data.items())},
@@ -255,6 +264,8 @@ def main() -> int:
     p.add_argument("--period", choices=["quarter", "month"], default="quarter")
     p.add_argument("--day", help="run one trading day only (YYYY-MM-DD) as a single window")
     p.add_argument("--to-day", help="with --day: run --day..--to-day (inclusive) as one continuous window")
+    p.add_argument("--channels", help="--mode r7 only: market-channel CSV dir; blends the pre-open channel score into R7")
+    p.add_argument("--channel-weight", type=float, default=0.5)
     p.add_argument("--warmup", type=int, default=60)
     p.add_argument("--synthetic", action="store_true")
     p.add_argument("--synthetic-bars", type=int, default=400)
@@ -262,8 +273,10 @@ def main() -> int:
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     (out / "PREREGISTERED_CRITERIA.json").write_text(json.dumps(PREREGISTERED_CRITERIA, indent=1))
+    if a.channels and a.mode != "r7":
+        raise SystemExit("--channels applies to --mode r7 only")
     base = {"warmup": a.warmup, "mode": a.mode, "out": str(out), "synthetic": a.synthetic,
-            "synthetic_bars": a.synthetic_bars}
+            "synthetic_bars": a.synthetic_bars, "channels_dir": a.channels, "channel_weight": a.channel_weight}
     if a.synthetic:
         jobs = [{**base, "label": f"SYNTH{i + 1}", "start": None, "end": None, "part": i} for i in range(2)]
         identity = {"source": "SYNTHETIC_SMOKE (seeded) -- not market data, P&L is meaningless"}
