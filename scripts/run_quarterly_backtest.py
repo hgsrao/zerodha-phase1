@@ -266,6 +266,7 @@ def main() -> int:
     p.add_argument("--to-day", help="with --day: run --day..--to-day (inclusive) as one continuous window")
     p.add_argument("--channels", help="--mode r7 only: market-channel CSV dir; blends the pre-open channel score into R7")
     p.add_argument("--channel-weight", type=float, default=0.5)
+    p.add_argument("--symbols", default="ALL", help="comma-separated subset of the frozen universe, or ALL")
     p.add_argument("--warmup", type=int, default=60)
     p.add_argument("--synthetic", action="store_true")
     p.add_argument("--synthetic-bars", type=int, default=400)
@@ -293,6 +294,12 @@ def main() -> int:
             raise SystemExit(f"frozen dataset failed manifest verification: {check.message}")
         loader = MarketDataLoader(a.data_dir, synthetic_if_missing=False)
         files = {f.symbol: str(loader._resolve_csv(f.symbol)) for f in manifest.files}
+        if a.symbols != "ALL":
+            wanted_syms = [x.strip() for x in a.symbols.split(",") if x.strip()]
+            unknown = sorted(set(wanted_syms) - set(files))
+            if unknown:
+                raise SystemExit(f"--symbols not in the frozen universe: {unknown}")
+            files = {s: files[s] for s in wanted_syms}
         audits = {s: audit_bars(s, pd.read_csv(path)) for s, path in sorted(files.items())}
         require_clean(audits)                                  # whole files, before any quarter
         first = min(date.fromisoformat(f.first_timestamp[:10]) for f in manifest.files)

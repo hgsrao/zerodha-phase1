@@ -1,0 +1,28 @@
+{
+ "day": "2026-08-13",
+ "ranking_top10": {
+  "BAJAJ-AUTO": 26.8,
+  "MAXHEALTH": 26.6,
+  "ETERNAL": 24.0,
+  "BEL": 22.6,
+  "INDIGO": 22.2,
+  "ADANIPORTS": 20.0,
+  "M&M": 15.4,
+  "SUNPHARMA": 12.6,
+  "AXISBANK": 12.0,
+  "TITAN": 11.6
+ },
+ "ranking_bottom5": {
+  "TECHM": -20.2,
+  "ADANIENT": -22.1,
+  "HINDALCO": -22.1,
+  "HCLTECH": -23.5,
+  "TATASTEEL": -25.6
+ },
+ "walk_forward_days": 246,
+ "wf_top_pick_mean_intraday_bp": -5.463618117871358,
+ "wf_all_stocks_mean_intraday_bp": -3.598381555217919,
+ "wf_bottom_pick_mean_intraday_bp": -13.29760725190642,
+ "wf_top_beats_average_fraction": 0.4959349593495935,
+ "wf_top_positive_fraction": 0.47560975609756095
+}
