@@ -1,0 +1,13 @@
+{
+ "source": "FROZEN_NSE_48_1MIN",
+ "manifest_hash": "f724074ca45eb9380ba6e7cf18ae1da4d9c9d48be0cf78ca51b0faa8d8d8ff16",
+ "symbols": 1,
+ "first": "2023-07-03",
+ "last": "2026-08-24",
+ "mode": "r7",
+ "engine": "A",
+ "period": "quarter",
+ "quarters": [
+  "D2026-07-31"
+ ]
+}

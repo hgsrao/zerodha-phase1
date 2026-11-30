@@ -1,0 +1,2 @@
+D2026-07-15: trades=0 net=0.00 costs=0.00 mtm_dd=0.0000 (20.8s)
+{"status": "INCONCLUSIVE", "checks": {"total_net_pnl_positive": false, "fraction_of_quarters_net_positive": false, "average_net_pnl_per_trade_positive": false, "worst_quarter_mtm_drawdown_within_limit": true, "last_four_quarters_combined_net_positive": false}, "total_trades": 0, "total_net_pnl": 0.0, "total_costs": 0, "quarters_net_positive": 0, "quarters": 1}

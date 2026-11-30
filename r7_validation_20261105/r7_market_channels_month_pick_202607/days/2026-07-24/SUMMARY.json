@@ -1,0 +1,92 @@
+{
+ "status": "INCONCLUSIVE",
+ "checks": {
+  "total_net_pnl_positive": false,
+  "fraction_of_quarters_net_positive": false,
+  "average_net_pnl_per_trade_positive": false,
+  "worst_quarter_mtm_drawdown_within_limit": true,
+  "last_four_quarters_combined_net_positive": false
+ },
+ "total_trades": 1,
+ "total_net_pnl": -23.78534328300057,
+ "total_gross_pnl": -15.120000000000573,
+ "total_costs": 8.665343282999999,
+ "quarters_net_positive": 0,
+ "quarters": 1,
+ "windows": 1,
+ "net_pnl_by_quarter": {
+  "D2026-07-24": -23.78534328300057
+ },
+ "last_four_quarters_net": -23.78534328300057,
+ "net_pnl_per_trade": -23.78534328300057,
+ "worst_quarter_mtm_drawdown_fraction": 2.3785343282972462e-05,
+ "criteria": {
+  "minimum_total_trades": 30,
+  "total_net_pnl_positive": true,
+  "minimum_fraction_of_quarters_net_positive": 0.6,
+  "average_net_pnl_per_trade_positive": true,
+  "maximum_quarter_mtm_drawdown_fraction": 0.1,
+  "last_four_quarters_combined_net_positive": true,
+  "verdict_rule": "INCONCLUSIVE if total trades < minimum_total_trades; otherwise PASS only if every other criterion holds, else FAIL. Nifty buy-and-hold is reported, not a criterion."
+ },
+ "identity": {
+  "source": "FROZEN_NSE_48_1MIN",
+  "manifest_hash": "f724074ca45eb9380ba6e7cf18ae1da4d9c9d48be0cf78ca51b0faa8d8d8ff16",
+  "symbols": 1,
+  "first": "2023-07-03",
+  "last": "2026-08-24"
+ },
+ "mode": "r7",
+ "per_quarter": [
+  {
+   "quarter": "D2026-07-24",
+   "mode": "r7",
+   "start": "2026-07-24",
+   "end": "2026-07-24",
+   "first_bar": "2026-07-24 09:15:00+05:30",
+   "last_bar": "2026-07-24 15:29:00+05:30",
+   "symbols": 1,
+   "warmed_up_on_own_first_bars_in_window": {},
+   "not_listed_in_window": {},
+   "bars_replayed": 375,
+   "warmup_bars_per_symbol": 60,
+   "trades": 1,
+   "wins": 0,
+   "losses": 1,
+   "gross_pnl": -15.120000000000573,
+   "costs": 8.665343282999999,
+   "net_pnl": -23.78534328300057,
+   "net_pnl_per_trade": -23.78534328300057,
+   "return_on_capital": -2.378534328300057e-05,
+   "mtm_max_drawdown_fraction": 2.3785343282972462e-05,
+   "realized_max_drawdown_fraction": 2.3785343282972462e-05,
+   "turnover": 18862.314000000002,
+   "orders": {
+    "entries": 1,
+    "exits": 1,
+    "fills": 1
+   },
+   "exit_reasons": {
+    "governor_exit:FSR_BELOW_EXIT:FSRN": 1
+   },
+   "nifty_buy_and_hold_return": 0.00288353432291788,
+   "channels_dir": null,
+   "r7_gate_counts": {
+    "ALLOCATION_NO_DEMAND": 77,
+    "BARS_PROCESSED": 434,
+    "ALLOCATION_FITS": 357,
+    "UPSTREAM_CANDIDATES_RECEIVED": 38,
+    "ADMITTED_TO_NATIVE_CANDIDATE_PATH": 38,
+    "CANDIDATES_RECEIVED": 3,
+    "ADMITTED_BY_R7_PULSE": 3,
+    "ADMITTED_BY_NATIVE_PLANT_GATE": 1,
+    "REJECTED_BY_NATIVE_PLANT_GATE": 2
+   },
+   "trades_sha256": "ac9305e685c8332368f23b3de383b860842f2100b0a8b23e6536ebd092f36eee",
+   "seconds": 20.8,
+   "data_identity": {
+    "BHARTIARTL": "71a9a0ab99fccb99048afad842c687a466223ffb47c6ac391d21841ed1320df6"
+   }
+  }
+ ]
+}

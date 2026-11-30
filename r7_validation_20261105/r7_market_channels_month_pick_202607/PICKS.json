@@ -1,0 +1,163 @@
+[
+ {
+  "date": "2026-07-01",
+  "pick": "MAXHEALTH",
+  "predicted_bp": 27.3,
+  "actual_open_to_close_bp": 59.9,
+  "avg_stock_open_to_close_bp": 24.6
+ },
+ {
+  "date": "2026-07-02",
+  "pick": "SBILIFE",
+  "predicted_bp": 34.1,
+  "actual_open_to_close_bp": -79.0,
+  "avg_stock_open_to_close_bp": 59.4
+ },
+ {
+  "date": "2026-07-03",
+  "pick": "SHRIRAMFIN",
+  "predicted_bp": 45.6,
+  "actual_open_to_close_bp": -188.6,
+  "avg_stock_open_to_close_bp": -33.3
+ },
+ {
+  "date": "2026-07-06",
+  "pick": "SHRIRAMFIN",
+  "predicted_bp": 40.1,
+  "actual_open_to_close_bp": -3.8,
+  "avg_stock_open_to_close_bp": 10.9
+ },
+ {
+  "date": "2026-07-07",
+  "pick": "ETERNAL",
+  "predicted_bp": 23.3,
+  "actual_open_to_close_bp": 193.8,
+  "avg_stock_open_to_close_bp": -12.4
+ },
+ {
+  "date": "2026-07-08",
+  "pick": "TRENT",
+  "predicted_bp": 32.6,
+  "actual_open_to_close_bp": 6.8,
+  "avg_stock_open_to_close_bp": -132.3
+ },
+ {
+  "date": "2026-07-09",
+  "pick": "MAXHEALTH",
+  "predicted_bp": 41.9,
+  "actual_open_to_close_bp": 154.2,
+  "avg_stock_open_to_close_bp": 17.5
+ },
+ {
+  "date": "2026-07-10",
+  "pick": "EICHERMOT",
+  "predicted_bp": 17.7,
+  "actual_open_to_close_bp": -39.9,
+  "avg_stock_open_to_close_bp": 36.8
+ },
+ {
+  "date": "2026-07-13",
+  "pick": "BHARTIARTL",
+  "predicted_bp": 11.5,
+  "actual_open_to_close_bp": -54.3,
+  "avg_stock_open_to_close_bp": 79.9
+ },
+ {
+  "date": "2026-07-14",
+  "pick": "ONGC",
+  "predicted_bp": 61.6,
+  "actual_open_to_close_bp": -158.3,
+  "avg_stock_open_to_close_bp": -23.7
+ },
+ {
+  "date": "2026-07-15",
+  "pick": "HINDALCO",
+  "predicted_bp": 33.1,
+  "actual_open_to_close_bp": -190.3,
+  "avg_stock_open_to_close_bp": 0.2
+ },
+ {
+  "date": "2026-07-16",
+  "pick": "TECHM",
+  "predicted_bp": 39.6,
+  "actual_open_to_close_bp": 37.1,
+  "avg_stock_open_to_close_bp": -32.7
+ },
+ {
+  "date": "2026-07-17",
+  "pick": "POWERGRID",
+  "predicted_bp": 25.9,
+  "actual_open_to_close_bp": 108.6,
+  "avg_stock_open_to_close_bp": 47.2
+ },
+ {
+  "date": "2026-07-20",
+  "pick": "SHRIRAMFIN",
+  "predicted_bp": 65.1,
+  "actual_open_to_close_bp": -51.9,
+  "avg_stock_open_to_close_bp": 29.0
+ },
+ {
+  "date": "2026-07-21",
+  "pick": "INDIGO",
+  "predicted_bp": 25.3,
+  "actual_open_to_close_bp": 72.4,
+  "avg_stock_open_to_close_bp": 13.3
+ },
+ {
+  "date": "2026-07-22",
+  "pick": "MAXHEALTH",
+  "predicted_bp": 16.5,
+  "actual_open_to_close_bp": -113.5,
+  "avg_stock_open_to_close_bp": -42.4
+ },
+ {
+  "date": "2026-07-23",
+  "pick": "SHRIRAMFIN",
+  "predicted_bp": 30.3,
+  "actual_open_to_close_bp": -305.4,
+  "avg_stock_open_to_close_bp": 10.4
+ },
+ {
+  "date": "2026-07-24",
+  "pick": "BHARTIARTL",
+  "predicted_bp": 51.7,
+  "actual_open_to_close_bp": -1.1,
+  "avg_stock_open_to_close_bp": 40.9
+ },
+ {
+  "date": "2026-07-27",
+  "pick": "SHRIRAMFIN",
+  "predicted_bp": 42.9,
+  "actual_open_to_close_bp": 176.5,
+  "avg_stock_open_to_close_bp": 40.9
+ },
+ {
+  "date": "2026-07-28",
+  "pick": "HINDUNILVR",
+  "predicted_bp": 18.7,
+  "actual_open_to_close_bp": -710.9,
+  "avg_stock_open_to_close_bp": 10.2
+ },
+ {
+  "date": "2026-07-29",
+  "pick": "SHRIRAMFIN",
+  "predicted_bp": 47.8,
+  "actual_open_to_close_bp": -58.1,
+  "avg_stock_open_to_close_bp": 21.0
+ },
+ {
+  "date": "2026-07-30",
+  "pick": "TECHM",
+  "predicted_bp": 58.3,
+  "actual_open_to_close_bp": 75.2,
+  "avg_stock_open_to_close_bp": 11.2
+ },
+ {
+  "date": "2026-07-31",
+  "pick": "MAXHEALTH",
+  "predicted_bp": 60.1,
+  "actual_open_to_close_bp": -230.0,
+  "avg_stock_open_to_close_bp": 6.2
+ }
+]

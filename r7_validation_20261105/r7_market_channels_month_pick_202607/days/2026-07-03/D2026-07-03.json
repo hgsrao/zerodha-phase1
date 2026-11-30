@@ -1,0 +1,44 @@
+{
+ "quarter": "D2026-07-03",
+ "mode": "r7",
+ "start": "2026-07-03",
+ "end": "2026-07-03",
+ "first_bar": "2026-07-03 09:15:00+05:30",
+ "last_bar": "2026-07-03 15:29:00+05:30",
+ "symbols": 1,
+ "warmed_up_on_own_first_bars_in_window": {},
+ "not_listed_in_window": {},
+ "bars_replayed": 375,
+ "warmup_bars_per_symbol": 60,
+ "trades": 0,
+ "wins": 0,
+ "losses": 0,
+ "gross_pnl": 0.0,
+ "costs": 0,
+ "net_pnl": 0.0,
+ "net_pnl_per_trade": null,
+ "return_on_capital": 0.0,
+ "mtm_max_drawdown_fraction": 0.0,
+ "realized_max_drawdown_fraction": 0.0,
+ "turnover": 0,
+ "orders": {
+  "entries": 0,
+  "exits": 0,
+  "fills": 0
+ },
+ "exit_reasons": {},
+ "nifty_buy_and_hold_return": -0.00310706328100141,
+ "channels_dir": null,
+ "r7_gate_counts": {
+  "ALLOCATION_NO_DEMAND": 76,
+  "BARS_PROCESSED": 434,
+  "ALLOCATION_FITS": 358,
+  "UPSTREAM_CANDIDATES_RECEIVED": 16,
+  "REJECTED_BEFORE_NATIVE_ADMISSION": 16
+ },
+ "trades_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+ "seconds": 22.8,
+ "data_identity": {
+  "SHRIRAMFIN": "15713d1d645e0d5f4bb15e370628e1b45ea95525bdc821b830bd34bab36b5932"
+ }
+}

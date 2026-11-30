@@ -1,0 +1,32 @@
+[
+ {
+  "symbol": "ONGC",
+  "side": "SELL",
+  "entry_price": 249.1481,
+  "exit_price": 249.2646,
+  "quantity": 100,
+  "entry_timestamp": "2026-07-14 10:03:00+05:30",
+  "exit_timestamp": "2026-07-14 10:06:00+05:30",
+  "reason": "governor_exit:FSR_BELOW_EXIT:FSRN",
+  "pnl": -11.650000000000205,
+  "costs": 22.900607315,
+  "net_pnl": -34.55060731500021,
+  "trade_id": "trade-1",
+  "candidate_id": "candidate-17",
+  "bars_held": 3,
+  "entry_atr": 0.7504742695770373,
+  "planned_entry_price": 249.1481,
+  "planned_stop_price": 249.97709899306074,
+  "planned_target_price": 247.9046015104089,
+  "mfe_price": 249.04,
+  "mae_price": 249.35,
+  "mfe_r": 0.13039822835115014,
+  "mae_r": -0.2435467373181752,
+  "terminal_bar_excursion": "intrabar_order_unknown",
+  "mfe_pre_exit_bar_r": 0.13039822835115014,
+  "mae_pre_exit_bar_r": -0.2435467373181752,
+  "mfe_terminal_inclusive_r": 0.13039822835115014,
+  "mae_terminal_inclusive_r": -0.2435467373181752,
+  "terminal_inclusive_is_ohlc_bound": true
+ }
+]

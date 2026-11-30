@@ -1,0 +1,333 @@
+[
+ {
+  "date": "2026-07-01",
+  "pick": "MAXHEALTH",
+  "predicted_bp": 27.3,
+  "actual_open_to_close_bp": 59.9,
+  "avg_stock_open_to_close_bp": 24.6,
+  "trades": 0,
+  "gross": 0.0,
+  "costs": 0,
+  "net": 0.0,
+  "trade_detail": []
+ },
+ {
+  "date": "2026-07-02",
+  "pick": "SBILIFE",
+  "predicted_bp": 34.1,
+  "actual_open_to_close_bp": -79.0,
+  "avg_stock_open_to_close_bp": 59.4,
+  "trades": 1,
+  "gross": -27.336600000001454,
+  "costs": 14.6955576492,
+  "net": -42.03215764920145,
+  "trade_detail": [
+   {
+    "side": "SELL",
+    "entry_timestamp": "2026-07-02 10:18:00+05:30",
+    "exit_timestamp": "2026-07-02 10:21:00+05:30",
+    "quantity": 9,
+    "entry_price": 1775.6515,
+    "exit_price": 1778.6889,
+    "reason": "governor_exit:GOVERNOR_PATH_ERROR",
+    "net_pnl": -42.03215764920145
+   }
+  ]
+ },
+ {
+  "date": "2026-07-03",
+  "pick": "SHRIRAMFIN",
+  "predicted_bp": 45.6,
+  "actual_open_to_close_bp": -188.6,
+  "avg_stock_open_to_close_bp": -33.3,
+  "trades": 0,
+  "gross": 0.0,
+  "costs": 0,
+  "net": 0.0,
+  "trade_detail": []
+ },
+ {
+  "date": "2026-07-06",
+  "pick": "SHRIRAMFIN",
+  "predicted_bp": 40.1,
+  "actual_open_to_close_bp": -3.8,
+  "avg_stock_open_to_close_bp": 10.9,
+  "trades": 0,
+  "gross": 0.0,
+  "costs": 0,
+  "net": 0.0,
+  "trade_detail": []
+ },
+ {
+  "date": "2026-07-07",
+  "pick": "ETERNAL",
+  "predicted_bp": 23.3,
+  "actual_open_to_close_bp": 193.8,
+  "avg_stock_open_to_close_bp": -12.4,
+  "trades": 0,
+  "gross": 0.0,
+  "costs": 0,
+  "net": 0.0,
+  "trade_detail": []
+ },
+ {
+  "date": "2026-07-08",
+  "pick": "TRENT",
+  "predicted_bp": 32.6,
+  "actual_open_to_close_bp": 6.8,
+  "avg_stock_open_to_close_bp": -132.3,
+  "trades": 0,
+  "gross": 0.0,
+  "costs": 0,
+  "net": 0.0,
+  "trade_detail": []
+ },
+ {
+  "date": "2026-07-09",
+  "pick": "MAXHEALTH",
+  "predicted_bp": 41.9,
+  "actual_open_to_close_bp": 154.2,
+  "avg_stock_open_to_close_bp": 17.5,
+  "trades": 0,
+  "gross": 0.0,
+  "costs": 0,
+  "net": 0.0,
+  "trade_detail": []
+ },
+ {
+  "date": "2026-07-10",
+  "pick": "EICHERMOT",
+  "predicted_bp": 17.7,
+  "actual_open_to_close_bp": -39.9,
+  "avg_stock_open_to_close_bp": 36.8,
+  "trades": 0,
+  "gross": 0.0,
+  "costs": 0,
+  "net": 0.0,
+  "trade_detail": []
+ },
+ {
+  "date": "2026-07-13",
+  "pick": "BHARTIARTL",
+  "predicted_bp": 11.5,
+  "actual_open_to_close_bp": -54.3,
+  "avg_stock_open_to_close_bp": 79.9,
+  "trades": 1,
+  "gross": -21.98699999999917,
+  "costs": 26.249670297,
+  "net": -48.23667029699917,
+  "trade_detail": [
+   {
+    "side": "SELL",
+    "entry_timestamp": "2026-07-13 10:02:00+05:30",
+    "exit_timestamp": "2026-07-13 10:07:00+05:30",
+    "quantity": 15,
+    "entry_price": 1903.6863,
+    "exit_price": 1905.1521,
+    "reason": "governor_exit:FSR_BELOW_EXIT:FSRN",
+    "net_pnl": -48.23667029699917
+   }
+  ]
+ },
+ {
+  "date": "2026-07-14",
+  "pick": "ONGC",
+  "predicted_bp": 61.6,
+  "actual_open_to_close_bp": -158.3,
+  "avg_stock_open_to_close_bp": -23.7,
+  "trades": 1,
+  "gross": -11.650000000000205,
+  "costs": 22.900607315,
+  "net": -34.55060731500021,
+  "trade_detail": [
+   {
+    "side": "SELL",
+    "entry_timestamp": "2026-07-14 10:03:00+05:30",
+    "exit_timestamp": "2026-07-14 10:06:00+05:30",
+    "quantity": 100,
+    "entry_price": 249.1481,
+    "exit_price": 249.2646,
+    "reason": "governor_exit:FSR_BELOW_EXIT:FSRN",
+    "net_pnl": -34.55060731500021
+   }
+  ]
+ },
+ {
+  "date": "2026-07-15",
+  "pick": "HINDALCO",
+  "predicted_bp": 33.1,
+  "actual_open_to_close_bp": -190.3,
+  "avg_stock_open_to_close_bp": 0.2,
+  "trades": 0,
+  "gross": 0.0,
+  "costs": 0,
+  "net": 0.0,
+  "trade_detail": []
+ },
+ {
+  "date": "2026-07-16",
+  "pick": "TECHM",
+  "predicted_bp": 39.6,
+  "actual_open_to_close_bp": 37.1,
+  "avg_stock_open_to_close_bp": -32.7,
+  "trades": 0,
+  "gross": 0.0,
+  "costs": 0,
+  "net": 0.0,
+  "trade_detail": []
+ },
+ {
+  "date": "2026-07-17",
+  "pick": "POWERGRID",
+  "predicted_bp": 25.9,
+  "actual_open_to_close_bp": 108.6,
+  "avg_stock_open_to_close_bp": 47.2,
+  "trades": 0,
+  "gross": 0.0,
+  "costs": 0,
+  "net": 0.0,
+  "trade_detail": []
+ },
+ {
+  "date": "2026-07-20",
+  "pick": "SHRIRAMFIN",
+  "predicted_bp": 65.1,
+  "actual_open_to_close_bp": -51.9,
+  "avg_stock_open_to_close_bp": 29.0,
+  "trades": 0,
+  "gross": 0.0,
+  "costs": 0,
+  "net": 0.0,
+  "trade_detail": []
+ },
+ {
+  "date": "2026-07-21",
+  "pick": "INDIGO",
+  "predicted_bp": 25.3,
+  "actual_open_to_close_bp": 72.4,
+  "avg_stock_open_to_close_bp": 13.3,
+  "trades": 0,
+  "gross": 0.0,
+  "costs": 0,
+  "net": 0.0,
+  "trade_detail": []
+ },
+ {
+  "date": "2026-07-22",
+  "pick": "MAXHEALTH",
+  "predicted_bp": 16.5,
+  "actual_open_to_close_bp": -113.5,
+  "avg_stock_open_to_close_bp": -42.4,
+  "trades": 0,
+  "gross": 0.0,
+  "costs": 0,
+  "net": 0.0,
+  "trade_detail": []
+ },
+ {
+  "date": "2026-07-23",
+  "pick": "SHRIRAMFIN",
+  "predicted_bp": 30.3,
+  "actual_open_to_close_bp": -305.4,
+  "avg_stock_open_to_close_bp": 10.4,
+  "trades": 0,
+  "gross": 0.0,
+  "costs": 0,
+  "net": 0.0,
+  "trade_detail": []
+ },
+ {
+  "date": "2026-07-24",
+  "pick": "BHARTIARTL",
+  "predicted_bp": 51.7,
+  "actual_open_to_close_bp": -1.1,
+  "avg_stock_open_to_close_bp": 40.9,
+  "trades": 1,
+  "gross": -15.120000000000573,
+  "costs": 8.665343282999999,
+  "net": -23.78534328300057,
+  "trade_detail": [
+   {
+    "side": "SELL",
+    "entry_timestamp": "2026-07-24 09:47:00+05:30",
+    "exit_timestamp": "2026-07-24 09:54:00+05:30",
+    "quantity": 5,
+    "entry_price": 1884.7194,
+    "exit_price": 1887.7434,
+    "reason": "governor_exit:FSR_BELOW_EXIT:FSRN",
+    "net_pnl": -23.78534328300057
+   }
+  ]
+ },
+ {
+  "date": "2026-07-27",
+  "pick": "SHRIRAMFIN",
+  "predicted_bp": 42.9,
+  "actual_open_to_close_bp": 176.5,
+  "avg_stock_open_to_close_bp": 40.9,
+  "trades": 0,
+  "gross": 0.0,
+  "costs": 0,
+  "net": 0.0,
+  "trade_detail": []
+ },
+ {
+  "date": "2026-07-28",
+  "pick": "HINDUNILVR",
+  "predicted_bp": 18.7,
+  "actual_open_to_close_bp": -710.9,
+  "avg_stock_open_to_close_bp": 10.2,
+  "trades": 1,
+  "gross": 107.51800000000003,
+  "costs": 37.802979827,
+  "net": 69.71502017300003,
+  "trade_detail": [
+   {
+    "side": "SELL",
+    "entry_timestamp": "2026-07-28 12:03:00+05:30",
+    "exit_timestamp": "2026-07-28 12:12:00+05:30",
+    "quantity": 20,
+    "entry_price": 2058.7021,
+    "exit_price": 2053.3262,
+    "reason": "r7_coordinated_exit",
+    "net_pnl": 69.71502017300003
+   }
+  ]
+ },
+ {
+  "date": "2026-07-29",
+  "pick": "SHRIRAMFIN",
+  "predicted_bp": 47.8,
+  "actual_open_to_close_bp": -58.1,
+  "avg_stock_open_to_close_bp": 21.0,
+  "trades": 0,
+  "gross": 0.0,
+  "costs": 0,
+  "net": 0.0,
+  "trade_detail": []
+ },
+ {
+  "date": "2026-07-30",
+  "pick": "TECHM",
+  "predicted_bp": 58.3,
+  "actual_open_to_close_bp": 75.2,
+  "avg_stock_open_to_close_bp": 11.2,
+  "trades": 0,
+  "gross": 0.0,
+  "costs": 0,
+  "net": 0.0,
+  "trade_detail": []
+ },
+ {
+  "date": "2026-07-31",
+  "pick": "MAXHEALTH",
+  "predicted_bp": 60.1,
+  "actual_open_to_close_bp": -230.0,
+  "avg_stock_open_to_close_bp": 6.2,
+  "trades": 0,
+  "gross": 0.0,
+  "costs": 0,
+  "net": 0.0,
+  "trade_detail": []
+ }
+]
