@@ -84,7 +84,7 @@ def risk_off_flags(channels_dir, dates):
     return flag.fillna(False), pd.DataFrame({"sp500": sp, "vix_chg": vix, "brent": brent, "usdinr": inr})
 
 
-def run_variant(opens, closes, lookback, skip, use_filter, risk_off, monthly=False):
+def run_variant(opens, closes, lookback, skip, use_filter, risk_off, monthly=False, score=None, keep_rank=None):
     dates = closes.index
     equity_curve, trades, cash = [], [], CAPITAL
     holdings = {}          # sym -> shares
@@ -95,9 +95,21 @@ def run_variant(opens, closes, lookback, skip, use_filter, risk_off, monthly=Fal
         if due:
             next_rank_i = i + HOLD_DAYS
             past = closes.iloc[:i]                       # closes up to D-1 only
-            mom = past.iloc[-1 - skip] / past.iloc[-1 - lookback] - 1.0
-            mom = mom.dropna()
-            target = [] if (use_filter and bool(risk_off.loc[day])) else list(mom.sort_values(ascending=False).index[:SLOTS])
+            if score is not None:                        # pre-open score for D (built from D-1 reports)
+                mom = score.loc[day].dropna() if day in score.index else pd.Series(dtype=float)
+            else:
+                mom = past.iloc[-1 - skip] / past.iloc[-1 - lookback] - 1.0
+                mom = mom.dropna()
+            ranked = list(mom.sort_values(ascending=False).index)
+            if keep_rank is not None:
+                # Hysteresis: keep a holding while it stays within the top keep_rank; fill free slots
+                # with the best-ranked names not already held.
+                kept = [s for s in holdings if s in ranked[:keep_rank]]
+                target = kept + [s for s in ranked if s not in kept][:SLOTS - len(kept)]
+            else:
+                target = ranked[:SLOTS]
+            if use_filter and bool(risk_off.loc[day]):
+                target = []
             if len(mom) < 40:
                 target = list(holdings)                  # not enough ranked names: change nothing
             px = opens.loc[day]
@@ -149,12 +161,17 @@ def main():
     p.add_argument("--frozen", required=True)
     p.add_argument("--channels", required=True)
     p.add_argument("--out", required=True)
+    p.add_argument("--score-csv", help="rank by this pre-open per-(date, stock) score instead of momentum")
+    p.add_argument("--keep-rank", type=int, default=None,
+                   help="with --score-csv: keep a holding while it ranks within this many (turnover control)")
     p.add_argument("--v11-monthly", action="store_true",
                    help="run only V11 as specified: 12-1 momentum, top 4, rebalanced on each month's first session")
     a = p.parse_args()
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     if a.v11_monthly:
         return run_v11_monthly(a, out)
+    if a.score_csv:
+        return run_score(a, out)
     (out / "PREREGISTERED.json").write_text(json.dumps(PREREGISTERED, indent=1))
     opens, closes = daily_bars(a.frozen)
     risk_off, inputs = risk_off_flags(a.channels, closes.index)
@@ -198,6 +215,48 @@ def main():
         extra = f"  trades={r['trades']} costs=Rs{r['total_costs']:,.0f}" if "trades" in r else ""
         print(f"{name:16s} full {f['total_return']:+7.1%} ann {f['annualized']:+6.1%} mdd {f['max_drawdown']:5.1%} "
               f"months+ {f['fraction_months_positive']:.0%} | held-out {h['total_return']:+6.1%} mdd {h['max_drawdown']:5.1%}{extra}")
+
+
+SCORE_PREREGISTERED = {
+    "fixed_before_any_result": True,
+    "variant": "INDIA_SCORE_3D: score = mean cross-sectional rank of delivery_pct_z and -(previous-day return), "
+               "both from D-1 reports; top 4 equal slots; re-ranked every 3 sessions at the open; CNC costs",
+    "criteria": PREREGISTERED["criteria_for_primary"],
+    "caveats": ["the two inputs were chosen from 15 signals on this data (both periods agreed)",
+                "48 stocks are today's index members (survivorship bias)"],
+}
+
+
+def run_score(a, out):
+    (out / "PREREGISTERED.json").write_text(json.dumps({**SCORE_PREREGISTERED, "keep_rank": a.keep_rank}, indent=1))
+    opens, closes = daily_bars(a.frozen)
+    score = pd.read_csv(a.score_csv, index_col=0, parse_dates=True).reindex(closes.index)
+    no_filter = pd.Series(False, index=closes.index)
+    first_trade = closes.index[22]                         # 20-day delivery baseline + 1 lag available
+    span = closes.index[closes.index >= first_trade]
+    hold_from = span[int(len(span) * 2 / 3)]
+    ew = (closes[closes.index >= first_trade] / closes[closes.index >= first_trade].iloc[0]).mean(axis=1) * CAPITAL
+    eq, trades, costs = run_variant(opens, closes, 21, 0, False, no_filter, score=score, keep_rank=a.keep_rank)
+    eq = eq[eq.index >= first_trade]
+    pd.DataFrame(trades).to_csv(out / "INDIA_SCORE_trades.csv", index=False)
+    eq.to_csv(out / "INDIA_SCORE_equity.csv", header=["equity"])
+    full, held = stats(eq, first_trade), stats(eq, hold_from)
+    bench, bench_held = stats(ew, first_trade), stats(ew, hold_from)
+    c = SCORE_PREREGISTERED["criteria"]
+    checks = {"net_total_return_positive": full["total_return"] > 0,
+              "beats_equal_weight_48_buy_and_hold": full["total_return"] > bench["total_return"],
+              "max_drawdown_within_limit": full["max_drawdown"] <= c["max_drawdown_at_most"],
+              "months_positive_enough": (full["fraction_months_positive"] or 0) >= c["fraction_of_months_positive_at_least"],
+              "held_out_last_third_net_positive": held["total_return"] > 0}
+    res = {"verdict": "PASS" if all(checks.values()) else "FAIL", "checks": checks, "full": full, "held_out": held,
+           "benchmark_full": bench, "benchmark_held_out": bench_held, "held_out_from": str(hold_from.date()),
+           "trades": len(trades), "total_costs": costs}
+    (out / "SUMMARY.json").write_text(json.dumps(res, indent=1))
+    print(json.dumps({k: res[k] for k in ("verdict", "checks", "trades", "total_costs", "held_out_from")}, indent=1))
+    print(f"India score 3d  full {full['total_return']:+.1%} ann {full['annualized']:+.1%} mdd {full['max_drawdown']:.1%} "
+          f"months+ {full['fraction_months_positive']:.0%} | held-out {held['total_return']:+.1%} mdd {held['max_drawdown']:.1%}")
+    print(f"EW 48 hold      full {bench['total_return']:+.1%} ann {bench['annualized']:+.1%} mdd {bench['max_drawdown']:.1%} "
+          f"months+ {bench['fraction_months_positive']:.0%} | held-out {bench_held['total_return']:+.1%}")
 
 
 V11_PREREGISTERED = {

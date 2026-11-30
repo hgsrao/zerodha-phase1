@@ -1,0 +1,520 @@
+{
+ "sessions": 781,
+ "held_out_from": "2025-08-04",
+ "stock_signals": {
+  "delivery_conviction": {
+   "intraday": {
+    "look": {
+     "days": 509,
+     "mean_ic": 0.010396727098190879,
+     "ic_t_stat": 1.4715046835726784,
+     "top_minus_bottom_bp": 7.038229254366561,
+     "top_quintile_vs_all_bp": 3.50709551059368
+    },
+    "hold": {
+     "days": 261,
+     "mean_ic": 0.0031479556056006005,
+     "ic_t_stat": 0.32884011511233746,
+     "top_minus_bottom_bp": -1.5906293506765499,
+     "top_quintile_vs_all_bp": -3.0655888024406246
+    }
+   },
+   "swing3": {
+    "look": {
+     "days": 509,
+     "mean_ic": 0.013628995436135648,
+     "ic_t_stat": 1.9869337492858767,
+     "top_minus_bottom_bp": 10.253136952464777,
+     "top_quintile_vs_all_bp": 5.98656056439576
+    },
+    "hold": {
+     "days": 258,
+     "mean_ic": 0.006113163362688465,
+     "ic_t_stat": 0.6296346199960232,
+     "top_minus_bottom_bp": 5.697031834869512,
+     "top_quintile_vs_all_bp": 2.495758783386668
+    }
+   }
+  },
+  "delivery_pct_z": {
+   "intraday": {
+    "look": {
+     "days": 509,
+     "mean_ic": 0.042095207335687154,
+     "ic_t_stat": 5.883817269650659,
+     "top_minus_bottom_bp": 12.47124837981047,
+     "top_quintile_vs_all_bp": 5.476335291352119
+    },
+    "hold": {
+     "days": 261,
+     "mean_ic": 0.03317311559707691,
+     "ic_t_stat": 3.197632430875961,
+     "top_minus_bottom_bp": 12.00727368915971,
+     "top_quintile_vs_all_bp": 3.57482008341342
+    }
+   },
+   "swing3": {
+    "look": {
+     "days": 509,
+     "mean_ic": 0.0212812240075188,
+     "ic_t_stat": 3.0097278721998224,
+     "top_minus_bottom_bp": 12.838972658684787,
+     "top_quintile_vs_all_bp": 6.233787513040146
+    },
+    "hold": {
+     "days": 258,
+     "mean_ic": 0.026932970813765895,
+     "ic_t_stat": 2.681407464799957,
+     "top_minus_bottom_bp": 16.369336964130554,
+     "top_quintile_vs_all_bp": 7.751995837353714
+    }
+   }
+  },
+  "futures_buildup": {
+   "intraday": {
+    "look": {
+     "days": 519,
+     "mean_ic": -0.027166630472237722,
+     "ic_t_stat": -3.8706916667084275,
+     "top_minus_bottom_bp": -7.017071149380443,
+     "top_quintile_vs_all_bp": -3.1175725646720163
+    },
+    "hold": {
+     "days": 261,
+     "mean_ic": -0.042121046103133775,
+     "ic_t_stat": -3.777396531379143,
+     "top_minus_bottom_bp": -11.55748787381376,
+     "top_quintile_vs_all_bp": -5.124281247876881
+    }
+   },
+   "swing3": {
+    "look": {
+     "days": 519,
+     "mean_ic": -0.015979310030651693,
+     "ic_t_stat": -2.1792099594451533,
+     "top_minus_bottom_bp": -10.790718373760528,
+     "top_quintile_vs_all_bp": -2.799840729877244
+    },
+    "hold": {
+     "days": 258,
+     "mean_ic": -0.014258064736863314,
+     "ic_t_stat": -1.3075097752584768,
+     "top_minus_bottom_bp": -10.792747442279962,
+     "top_quintile_vs_all_bp": -0.8503152831579341
+    }
+   }
+  },
+  "futures_oi_change": {
+   "intraday": {
+    "look": {
+     "days": 518,
+     "mean_ic": -0.00722731999592118,
+     "ic_t_stat": -1.050474528658604,
+     "top_minus_bottom_bp": 0.29758423358129477,
+     "top_quintile_vs_all_bp": -2.169575001612026
+    },
+    "hold": {
+     "days": 261,
+     "mean_ic": -0.00937693391565177,
+     "ic_t_stat": -0.9708833801451835,
+     "top_minus_bottom_bp": -0.6203065277831911,
+     "top_quintile_vs_all_bp": -1.2486938649433625
+    }
+   },
+   "swing3": {
+    "look": {
+     "days": 518,
+     "mean_ic": -0.002695760296435667,
+     "ic_t_stat": -0.37901995205249633,
+     "top_minus_bottom_bp": 4.99638144891893,
+     "top_quintile_vs_all_bp": 1.390512203080221
+    },
+    "hold": {
+     "days": 258,
+     "mean_ic": 0.015026806385943682,
+     "ic_t_stat": 1.4988350080695416,
+     "top_minus_bottom_bp": 11.374169371684102,
+     "top_quintile_vs_all_bp": 7.080446297395795
+    }
+   }
+  },
+  "sector_prev_day": {
+   "intraday": {
+    "look": {
+     "days": 514,
+     "mean_ic": -0.008553802536229813,
+     "ic_t_stat": -0.7744517149735779,
+     "top_minus_bottom_bp": -4.3732174210364185,
+     "top_quintile_vs_all_bp": 0.2630616226547225
+    },
+    "hold": {
+     "days": 259,
+     "mean_ic": -0.027279904393351425,
+     "ic_t_stat": -1.5780984538311498,
+     "top_minus_bottom_bp": -6.445304229626705,
+     "top_quintile_vs_all_bp": -4.654990592163384
+    }
+   },
+   "swing3": {
+    "look": {
+     "days": 514,
+     "mean_ic": -0.010170104278954602,
+     "ic_t_stat": -0.918782415578303,
+     "top_minus_bottom_bp": -8.75770647778902,
+     "top_quintile_vs_all_bp": -3.4162188627580434
+    },
+    "hold": {
+     "days": 256,
+     "mean_ic": -0.014603368329335108,
+     "ic_t_stat": -0.8439392466465832,
+     "top_minus_bottom_bp": 1.710849266880721,
+     "top_quintile_vs_all_bp": -1.6692213010962875
+    }
+   }
+  },
+  "own_prev_day_return": {
+   "intraday": {
+    "look": {
+     "days": 518,
+     "mean_ic": -0.0370781481641043,
+     "ic_t_stat": -4.719310556073108,
+     "top_minus_bottom_bp": -11.335064755383828,
+     "top_quintile_vs_all_bp": -10.082484907586268
+    },
+    "hold": {
+     "days": 261,
+     "mean_ic": -0.05656735391844523,
+     "ic_t_stat": -4.408545938588916,
+     "top_minus_bottom_bp": -14.260992403503614,
+     "top_quintile_vs_all_bp": -12.298344622143473
+    }
+   },
+   "swing3": {
+    "look": {
+     "days": 518,
+     "mean_ic": -0.03336712383958844,
+     "ic_t_stat": -4.029333280793253,
+     "top_minus_bottom_bp": -25.637773501588725,
+     "top_quintile_vs_all_bp": -15.68499292687029
+    },
+    "hold": {
+     "days": 258,
+     "mean_ic": -0.03282649874422646,
+     "ic_t_stat": -2.7490998127773074,
+     "top_minus_bottom_bp": -17.6356950963422,
+     "top_quintile_vs_all_bp": -14.584300656059964
+    }
+   }
+  },
+  "own_5day_return": {
+   "intraday": {
+    "look": {
+     "days": 514,
+     "mean_ic": -0.03339624146911872,
+     "ic_t_stat": -4.002603883705675,
+     "top_minus_bottom_bp": -10.74033960440361,
+     "top_quintile_vs_all_bp": -7.918957512256658
+    },
+    "hold": {
+     "days": 261,
+     "mean_ic": -0.027502726712972388,
+     "ic_t_stat": -2.256468184270655,
+     "top_minus_bottom_bp": -4.549401800935151,
+     "top_quintile_vs_all_bp": -3.6626993989772383
+    }
+   },
+   "swing3": {
+    "look": {
+     "days": 514,
+     "mean_ic": -0.03265601436149,
+     "ic_t_stat": -3.920898316704554,
+     "top_minus_bottom_bp": -21.51147061569568,
+     "top_quintile_vs_all_bp": -11.917225721631848
+    },
+    "hold": {
+     "days": 258,
+     "mean_ic": -0.006820370755001913,
+     "ic_t_stat": -0.5496355800057153,
+     "top_minus_bottom_bp": -0.7131415670304182,
+     "top_quintile_vs_all_bp": -2.8423784714175944
+    }
+   }
+  },
+  "first_30_minutes": {
+   "after_0945": {
+    "look": {
+     "days": 518,
+     "mean_ic": -0.010437392663859386,
+     "ic_t_stat": -1.25693162505624,
+     "top_minus_bottom_bp": 0.5603956622484817,
+     "top_quintile_vs_all_bp": -0.46111267189139377
+    },
+    "hold": {
+     "days": 260,
+     "mean_ic": 0.0061795633702021275,
+     "ic_t_stat": 0.5377155101158412,
+     "top_minus_bottom_bp": 7.920672570053492,
+     "top_quintile_vs_all_bp": 4.416407583443877
+    }
+   }
+  }
+ },
+ "market_signals": {
+  "fii_index_fut_net_change": {
+   "intraday": {
+    "look": {
+     "days": 516,
+     "corr": -0.038359801010825076,
+     "top_quintile_bp": -6.191855607441769,
+     "bottom_quintile_bp": 8.419460324364676,
+     "all_days_bp": -3.9712614701898192
+    },
+    "hold": {
+     "days": 259,
+     "corr": 0.006026689625484377,
+     "top_quintile_bp": 5.520523727890871,
+     "bottom_quintile_bp": 0.7451110958372522,
+     "all_days_bp": -3.5874534565455445
+    }
+   },
+   "swing3": {
+    "look": {
+     "days": 516,
+     "corr": 0.023400893591730518,
+     "top_quintile_bp": 46.329255708882926,
+     "bottom_quintile_bp": 30.662856934311343,
+     "all_days_bp": 25.110490837707975
+    },
+    "hold": {
+     "days": 256,
+     "corr": -0.0812771946664715,
+     "top_quintile_bp": -3.4531304886577567,
+     "bottom_quintile_bp": 21.826020208528163,
+     "all_days_bp": 8.79769392496984
+    }
+   }
+  },
+  "fii_index_fut_net_level": {
+   "intraday": {
+    "look": {
+     "days": 518,
+     "corr": -0.03265848684616365,
+     "top_quintile_bp": -3.744179532455921,
+     "bottom_quintile_bp": -6.576933638461831,
+     "all_days_bp": -3.9173535590659547
+    },
+    "hold": {
+     "days": 260,
+     "corr": -0.14353853664198488,
+     "top_quintile_bp": -14.313721791937354,
+     "bottom_quintile_bp": 11.256176025196151,
+     "all_days_bp": -3.6841502169123976
+    }
+   },
+   "swing3": {
+    "look": {
+     "days": 518,
+     "corr": 0.0011015220706525589,
+     "top_quintile_bp": 28.981663180912285,
+     "bottom_quintile_bp": 12.914787510325166,
+     "all_days_bp": 25.54293973566235
+    },
+    "hold": {
+     "days": 257,
+     "corr": -0.2442730013120984,
+     "top_quintile_bp": -56.412618788249276,
+     "bottom_quintile_bp": 58.715754277126834,
+     "all_days_bp": 8.084163047194432
+    }
+   }
+  },
+  "client_index_fut_net_change": {
+   "intraday": {
+    "look": {
+     "days": 516,
+     "corr": -0.0089567054067795,
+     "top_quintile_bp": 0.9261588573414109,
+     "bottom_quintile_bp": -6.199472954015374,
+     "all_days_bp": -3.9712614701898192
+    },
+    "hold": {
+     "days": 259,
+     "corr": 0.02916751133350245,
+     "top_quintile_bp": 0.8942946414340807,
+     "bottom_quintile_bp": -6.087972050008295,
+     "all_days_bp": -3.5874534565455445
+    }
+   },
+   "swing3": {
+    "look": {
+     "days": 516,
+     "corr": -0.02787295802762251,
+     "top_quintile_bp": 29.064491311026423,
+     "bottom_quintile_bp": 38.82109393057323,
+     "all_days_bp": 25.110490837707975
+    },
+    "hold": {
+     "days": 256,
+     "corr": 0.04622662731268438,
+     "top_quintile_bp": 8.058805372922548,
+     "bottom_quintile_bp": -17.8950353912217,
+     "all_days_bp": 8.79769392496984
+    }
+   }
+  },
+  "fii_stock_fut_net_change": {
+   "intraday": {
+    "look": {
+     "days": 516,
+     "corr": -0.030018259292433857,
+     "top_quintile_bp": -7.650176107713647,
+     "bottom_quintile_bp": 2.8307360912345367,
+     "all_days_bp": -3.9712614701898192
+    },
+    "hold": {
+     "days": 259,
+     "corr": -0.06652944792479674,
+     "top_quintile_bp": -2.5124772275248706,
+     "bottom_quintile_bp": -0.47096671843043314,
+     "all_days_bp": -3.5874534565455445
+    }
+   },
+   "swing3": {
+    "look": {
+     "days": 516,
+     "corr": 0.017130544114686348,
+     "top_quintile_bp": 34.143885173787325,
+     "bottom_quintile_bp": 27.246891300967093,
+     "all_days_bp": 25.110490837707975
+    },
+    "hold": {
+     "days": 256,
+     "corr": 0.014313916227969785,
+     "top_quintile_bp": 44.05449401691264,
+     "bottom_quintile_bp": 15.94825107369199,
+     "all_days_bp": 8.79769392496984
+    }
+   }
+  },
+  "india_vix_change": {
+   "intraday": {
+    "look": {
+     "days": 502,
+     "corr": -0.016005281704941914,
+     "top_quintile_bp": 2.1960841135859472,
+     "bottom_quintile_bp": 0.3742490539306537,
+     "all_days_bp": -4.119606160654136
+    },
+    "hold": {
+     "days": 257,
+     "corr": 0.05647188239102555,
+     "top_quintile_bp": -1.3179593620423626,
+     "bottom_quintile_bp": -0.17741518418521862,
+     "all_days_bp": -3.7540650549557792
+    }
+   },
+   "swing3": {
+    "look": {
+     "days": 502,
+     "corr": -0.024545460259114006,
+     "top_quintile_bp": 37.39530802805583,
+     "bottom_quintile_bp": 46.96391319571713,
+     "all_days_bp": 24.24698367391526
+    },
+    "hold": {
+     "days": 254,
+     "corr": 0.07603315590251844,
+     "top_quintile_bp": 16.791193471280742,
+     "bottom_quintile_bp": -20.000647053374443,
+     "all_days_bp": 6.669852291050113
+    }
+   }
+  },
+  "midcap_minus_large_prev_day": {
+   "intraday": {
+    "look": {
+     "days": 510,
+     "corr": -0.09449067244304941,
+     "top_quintile_bp": -9.332304895102952,
+     "bottom_quintile_bp": 10.45237085648482,
+     "all_days_bp": -4.134507815282545
+    },
+    "hold": {
+     "days": 259,
+     "corr": 0.022388296806901454,
+     "top_quintile_bp": 0.22847358854074779,
+     "bottom_quintile_bp": -7.940765024595047,
+     "all_days_bp": -4.390739207950987
+    }
+   },
+   "swing3": {
+    "look": {
+     "days": 510,
+     "corr": -0.007452139830014952,
+     "top_quintile_bp": 36.1577882952191,
+     "bottom_quintile_bp": 36.333442917056786,
+     "all_days_bp": 24.987247016318328
+    },
+    "hold": {
+     "days": 256,
+     "corr": -0.08466039139391164,
+     "top_quintile_bp": 2.4059780315300894,
+     "bottom_quintile_bp": 17.740898115159332,
+     "all_days_bp": 5.987015292991851
+    }
+   }
+  },
+  "market_prev_day": {
+   "intraday": {
+    "look": {
+     "days": 518,
+     "corr": -0.05637516312710017,
+     "top_quintile_bp": -5.823126333581824,
+     "bottom_quintile_bp": 9.011788476648542,
+     "all_days_bp": -4.014577121482694
+    },
+    "hold": {
+     "days": 261,
+     "corr": -0.1300787656670784,
+     "top_quintile_bp": -4.652396042498553,
+     "bottom_quintile_bp": 5.8301652652725915,
+     "all_days_bp": -3.666148015356787
+    }
+   },
+   "swing3": {
+    "look": {
+     "days": 518,
+     "corr": 0.0249203342303822,
+     "top_quintile_bp": 40.49851324964467,
+     "bottom_quintile_bp": 34.085160950388726,
+     "all_days_bp": 25.74739169058569
+    },
+    "hold": {
+     "days": 258,
+     "corr": -0.08158069519032328,
+     "top_quintile_bp": 6.507655495949503,
+     "bottom_quintile_bp": 10.487811888399476,
+     "all_days_bp": 7.837661618765181
+    }
+   }
+  },
+  "market_first_30_minutes": {
+   "after_0945": {
+    "look": {
+     "days": 518,
+     "corr": 0.01875281213615982,
+     "top_quintile_bp": 5.757320673009778,
+     "bottom_quintile_bp": 4.833005328416015,
+     "all_days_bp": 1.2827276255867006
+    },
+    "hold": {
+     "days": 260,
+     "corr": -0.044324051220602935,
+     "top_quintile_bp": -1.3400104727625786,
+     "bottom_quintile_bp": 6.673959823874967,
+     "all_days_bp": -0.5959076229187207
+    }
+   }
+  }
+ }
+}

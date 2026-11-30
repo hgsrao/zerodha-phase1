@@ -1,0 +1,57 @@
+{
+ "verdict": "FAIL",
+ "checks": {
+  "net_total_return_positive": true,
+  "beats_equal_weight_48_buy_and_hold": false,
+  "max_drawdown_within_limit": true,
+  "months_positive_enough": true,
+  "held_out_last_third_net_positive": true
+ },
+ "full": {
+  "start": "2023-08-02",
+  "end": "2026-08-24",
+  "total_return": 0.5121990626645612,
+  "annualized": 0.1446643372842389,
+  "max_drawdown": 0.19566195552055096,
+  "return_over_drawdown": 2.617775444908928,
+  "months": 36,
+  "fraction_months_positive": 0.5555555555555556,
+  "daily_vol_annualized": 0.184889403726208
+ },
+ "held_out": {
+  "start": "2025-08-14",
+  "end": "2026-08-24",
+  "total_return": 0.1034129023261936,
+  "annualized": 0.1005933094709035,
+  "max_drawdown": 0.17591257652126815,
+  "return_over_drawdown": 0.5878653156654253,
+  "months": 12,
+  "fraction_months_positive": 0.5,
+  "daily_vol_annualized": 0.2027666575181227
+ },
+ "benchmark_full": {
+  "start": "2023-08-02",
+  "end": "2026-08-24",
+  "total_return": 0.6199693444769729,
+  "annualized": 0.17070037615092049,
+  "max_drawdown": 0.1782907144389957,
+  "return_over_drawdown": 3.477294633249691,
+  "months": 36,
+  "fraction_months_positive": 0.6666666666666666,
+  "daily_vol_annualized": 0.14037222221991888
+ },
+ "benchmark_held_out": {
+  "start": "2025-08-14",
+  "end": "2026-08-24",
+  "total_return": 0.061197817146383615,
+  "annualized": 0.059560215365281666,
+  "max_drawdown": 0.12469719940767798,
+  "return_over_drawdown": 0.4907713840974642,
+  "months": 12,
+  "fraction_months_positive": 0.6666666666666666,
+  "daily_vol_annualized": 0.13469576874377032
+ },
+ "held_out_from": "2025-08-14",
+ "trades": 1432,
+ "total_costs": 274513.96014068904
+}
