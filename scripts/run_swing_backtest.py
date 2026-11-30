@@ -84,14 +84,15 @@ def risk_off_flags(channels_dir, dates):
     return flag.fillna(False), pd.DataFrame({"sp500": sp, "vix_chg": vix, "brent": brent, "usdinr": inr})
 
 
-def run_variant(opens, closes, lookback, skip, use_filter, risk_off):
+def run_variant(opens, closes, lookback, skip, use_filter, risk_off, monthly=False):
     dates = closes.index
     equity_curve, trades, cash = [], [], CAPITAL
     holdings = {}          # sym -> shares
     costs_total = 0.0
     next_rank_i = lookback + 1
     for i, day in enumerate(dates):
-        if i >= next_rank_i:
+        due = (i >= lookback + 1 and (i == lookback + 1 or day.month != dates[i - 1].month)) if monthly else i >= next_rank_i
+        if due:
             next_rank_i = i + HOLD_DAYS
             past = closes.iloc[:i]                       # closes up to D-1 only
             mom = past.iloc[-1 - skip] / past.iloc[-1 - lookback] - 1.0
@@ -148,8 +149,12 @@ def main():
     p.add_argument("--frozen", required=True)
     p.add_argument("--channels", required=True)
     p.add_argument("--out", required=True)
+    p.add_argument("--v11-monthly", action="store_true",
+                   help="run only V11 as specified: 12-1 momentum, top 4, rebalanced on each month's first session")
     a = p.parse_args()
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
+    if a.v11_monthly:
+        return run_v11_monthly(a, out)
     (out / "PREREGISTERED.json").write_text(json.dumps(PREREGISTERED, indent=1))
     opens, closes = daily_bars(a.frozen)
     risk_off, inputs = risk_off_flags(a.channels, closes.index)
@@ -193,6 +198,59 @@ def main():
         extra = f"  trades={r['trades']} costs=Rs{r['total_costs']:,.0f}" if "trades" in r else ""
         print(f"{name:16s} full {f['total_return']:+7.1%} ann {f['annualized']:+6.1%} mdd {f['max_drawdown']:5.1%} "
               f"months+ {f['fraction_months_positive']:.0%} | held-out {h['total_return']:+6.1%} mdd {h['max_drawdown']:5.1%}{extra}")
+
+
+V11_PREREGISTERED = {
+    "fixed_before_any_result": True,
+    "variant": "V11_MONTHLY_12_1: rank by close[t-252]->close[t-21]; top 4 equal slots; rebalance on the first "
+               "session of each calendar month at the open; held names kept while still in the top 4; no filter",
+    "criteria": PREREGISTERED["criteria_for_primary"],
+    "caveats": PREREGISTERED["caveats"][:2],
+}
+
+
+def run_v11_monthly(a, out):
+    (out / "PREREGISTERED.json").write_text(json.dumps(V11_PREREGISTERED, indent=1))
+    opens, closes = daily_bars(a.frozen)
+    no_filter = pd.Series(False, index=closes.index)
+    first_trade = closes.index[252 + 1]
+    span = closes.index[closes.index >= first_trade]
+    hold_from = span[int(len(span) * 2 / 3)]
+    ew = (closes[closes.index >= first_trade] / closes[closes.index >= first_trade].iloc[0]).mean(axis=1) * CAPITAL
+    eq, trades, costs = run_variant(opens, closes, 252, 21, False, no_filter, monthly=True)
+    pd.DataFrame(trades).to_csv(out / "V11_MONTHLY_trades.csv", index=False)
+    eq.to_csv(out / "V11_MONTHLY_equity.csv", header=["equity"])
+    full, held, bench = stats(eq, first_trade), stats(eq, hold_from), stats(ew, first_trade)
+    last_month = eq.index[eq.index >= eq.index[-1].replace(day=1)]
+    lm_eq, lm_ew = eq.loc[last_month], ew.loc[last_month]
+    c = V11_PREREGISTERED["criteria"]
+    checks = {"net_total_return_positive": full["total_return"] > 0,
+              "beats_equal_weight_48_buy_and_hold": full["total_return"] > bench["total_return"],
+              "max_drawdown_within_limit": full["max_drawdown"] <= c["max_drawdown_at_most"],
+              "months_positive_enough": (full["fraction_months_positive"] or 0) >= c["fraction_of_months_positive_at_least"],
+              "held_out_last_third_net_positive": held["total_return"] > 0}
+    monthly = eq.resample("ME").last()
+    monthly_ret = monthly.pct_change().dropna()
+    ew_monthly = ew.resample("ME").last().pct_change().dropna()
+    holdings_by_month = {}
+    for t in trades:
+        holdings_by_month.setdefault(t["date"][:7], []).append(f"{t['side'][0]}:{t['symbol']}")
+    res = {"verdict": "PASS" if all(checks.values()) else "FAIL", "checks": checks, "full": full, "held_out": held,
+           "held_out_from": str(hold_from.date()), "benchmark_equal_weight_48": bench,
+           "trades": len(trades), "rebalances": len(holdings_by_month), "total_costs": costs,
+           "last_month": {"month": str(eq.index[-1])[:7], "strategy": float(lm_eq.iloc[-1] / lm_eq.iloc[0] - 1),
+                          "equal_weight_48": float(lm_ew.iloc[-1] / lm_ew.iloc[0] - 1)},
+           "monthly_returns": {str(k)[:7]: round(float(v), 4) for k, v in monthly_ret.items()},
+           "equal_weight_monthly_returns": {str(k)[:7]: round(float(v), 4) for k, v in ew_monthly.items()},
+           "orders_by_month": holdings_by_month}
+    (out / "SUMMARY.json").write_text(json.dumps(res, indent=1))
+    print(json.dumps({k: res[k] for k in ("verdict", "checks", "trades", "rebalances", "total_costs", "last_month")}, indent=1))
+    print(f"V11 monthly  full {full['total_return']:+.1%} ann {full['annualized']:+.1%} mdd {full['max_drawdown']:.1%} "
+          f"months+ {full['fraction_months_positive']:.0%} | held-out {held['total_return']:+.1%}")
+    print(f"EW 48 hold   full {bench['total_return']:+.1%} ann {bench['annualized']:+.1%} mdd {bench['max_drawdown']:.1%} "
+          f"months+ {bench['fraction_months_positive']:.0%}")
+    for m, r in res["monthly_returns"].items():
+        print(m, f"{r:+.1%}", f"(EW {res['equal_weight_monthly_returns'].get(m, float('nan')):+.1%})", " ".join(res["orders_by_month"].get(m, [])))
 
 
 if __name__ == "__main__":

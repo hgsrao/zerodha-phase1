@@ -1,0 +1,226 @@
+{
+ "verdict": "FAIL",
+ "checks": {
+  "net_total_return_positive": false,
+  "beats_equal_weight_48_buy_and_hold": false,
+  "max_drawdown_within_limit": false,
+  "months_positive_enough": true,
+  "held_out_last_third_net_positive": false
+ },
+ "full": {
+  "start": "2024-07-09",
+  "end": "2026-08-24",
+  "total_return": -0.03217619376584957,
+  "annualized": -0.01527591504482928,
+  "max_drawdown": 0.27295964963221314,
+  "return_over_drawdown": -0.11787893855082206,
+  "months": 25,
+  "fraction_months_positive": 0.6,
+  "daily_vol_annualized": 0.22241128470884602
+ },
+ "held_out": {
+  "start": "2025-12-08",
+  "end": "2026-08-24",
+  "total_return": -0.046828129912708016,
+  "annualized": -0.06539824807403016,
+  "max_drawdown": 0.15024543652492028,
+  "return_over_drawdown": -0.3116775523823708,
+  "months": 8,
+  "fraction_months_positive": 0.5,
+  "daily_vol_annualized": 0.21262745793633486
+ },
+ "held_out_from": "2025-12-08",
+ "benchmark_equal_weight_48": {
+  "start": "2024-07-09",
+  "end": "2026-08-24",
+  "total_return": 0.08604967531306795,
+  "annualized": 0.03961811735207488,
+  "max_drawdown": 0.1682783963487642,
+  "return_over_drawdown": 0.5113530743110144,
+  "months": 25,
+  "fraction_months_positive": 0.6,
+  "daily_vol_annualized": 0.1361853007445246
+ },
+ "trades": 62,
+ "rebalances": 22,
+ "total_costs": 8602.312327211563,
+ "last_month": {
+  "month": "2026-08",
+  "strategy": 0.024645163329255704,
+  "equal_weight_48": -0.013103470985703747
+ },
+ "monthly_returns": {
+  "2023-08": 0.0,
+  "2023-09": 0.0,
+  "2023-10": 0.0,
+  "2023-11": 0.0,
+  "2023-12": 0.0,
+  "2024-01": 0.0,
+  "2024-02": 0.0,
+  "2024-03": 0.0,
+  "2024-04": 0.0,
+  "2024-05": 0.0,
+  "2024-06": 0.0,
+  "2024-07": 0.0225,
+  "2024-08": 0.0689,
+  "2024-09": 0.0225,
+  "2024-10": -0.0942,
+  "2024-11": 0.0305,
+  "2024-12": 0.0041,
+  "2025-01": -0.1209,
+  "2025-02": -0.0941,
+  "2025-03": 0.1052,
+  "2025-04": 0.0408,
+  "2025-05": 0.0241,
+  "2025-06": 0.0778,
+  "2025-07": -0.0479,
+  "2025-08": -0.0363,
+  "2025-09": 0.0498,
+  "2025-10": 0.0186,
+  "2025-11": -0.0118,
+  "2025-12": 0.0003,
+  "2026-01": -0.0431,
+  "2026-02": 0.0433,
+  "2026-03": -0.1319,
+  "2026-04": 0.0754,
+  "2026-05": 0.0097,
+  "2026-06": -0.0267,
+  "2026-07": -0.0137,
+  "2026-08": 0.0433
+ },
+ "equal_weight_monthly_returns": {
+  "2024-08": 0.0199,
+  "2024-09": 0.0327,
+  "2024-10": -0.0714,
+  "2024-11": -0.0157,
+  "2024-12": -0.0097,
+  "2025-01": -0.0102,
+  "2025-02": -0.0623,
+  "2025-03": 0.0672,
+  "2025-04": 0.0244,
+  "2025-05": 0.0218,
+  "2025-06": 0.0439,
+  "2025-07": -0.0313,
+  "2025-08": -0.0029,
+  "2025-09": 0.0155,
+  "2025-10": 0.0402,
+  "2025-11": 0.0102,
+  "2025-12": 0.0002,
+  "2026-01": -0.0203,
+  "2026-02": 0.0126,
+  "2026-03": -0.1072,
+  "2026-04": 0.0846,
+  "2026-05": 0.001,
+  "2026-06": 0.0038,
+  "2026-07": 0.0285,
+  "2026-08": -0.0042
+ },
+ "orders_by_month": {
+  "2024-07": [
+   "B:TRENT",
+   "B:ETERNAL",
+   "B:BEL",
+   "B:BAJAJ-AUTO"
+  ],
+  "2024-08": [
+   "S:BAJAJ-AUTO",
+   "B:COALINDIA"
+  ],
+  "2024-10": [
+   "S:COALINDIA",
+   "B:BAJAJ-AUTO"
+  ],
+  "2024-12": [
+   "S:BAJAJ-AUTO",
+   "B:M&M"
+  ],
+  "2025-02": [
+   "S:BEL",
+   "B:MAXHEALTH"
+  ],
+  "2025-03": [
+   "S:ETERNAL",
+   "S:MAXHEALTH",
+   "B:BHARTIARTL",
+   "B:BEL"
+  ],
+  "2025-04": [
+   "S:TRENT",
+   "S:BEL",
+   "B:MAXHEALTH",
+   "B:INDIGO"
+  ],
+  "2025-05": [
+   "S:BHARTIARTL",
+   "B:SHRIRAMFIN"
+  ],
+  "2025-06": [
+   "S:M&M",
+   "S:INDIGO",
+   "S:SHRIRAMFIN",
+   "B:BHARTIARTL",
+   "B:HDFCLIFE",
+   "B:KOTAKBANK"
+  ],
+  "2025-07": [
+   "S:KOTAKBANK",
+   "B:BAJFINANCE"
+  ],
+  "2025-08": [
+   "S:HDFCLIFE",
+   "B:INDIGO"
+  ],
+  "2025-09": [
+   "S:INDIGO",
+   "B:BEL"
+  ],
+  "2025-10": [
+   "S:BHARTIARTL",
+   "S:BAJFINANCE",
+   "B:EICHERMOT",
+   "B:INDIGO"
+  ],
+  "2025-11": [
+   "S:MAXHEALTH",
+   "S:INDIGO",
+   "B:BAJFINANCE",
+   "B:MARUTI"
+  ],
+  "2026-01": [
+   "S:BEL",
+   "B:SHRIRAMFIN"
+  ],
+  "2026-02": [
+   "S:BAJFINANCE",
+   "S:MARUTI",
+   "B:HINDALCO",
+   "B:BEL"
+  ],
+  "2026-03": [
+   "S:EICHERMOT",
+   "B:SBIN"
+  ],
+  "2026-04": [
+   "S:HINDALCO",
+   "B:EICHERMOT"
+  ],
+  "2026-05": [
+   "S:SBIN",
+   "S:EICHERMOT",
+   "B:TATASTEEL",
+   "B:HINDALCO"
+  ],
+  "2026-06": [
+   "S:BEL",
+   "B:SBIN"
+  ],
+  "2026-07": [
+   "S:SBIN",
+   "B:ADANIPORTS"
+  ],
+  "2026-08": [
+   "S:TATASTEEL",
+   "B:EICHERMOT"
+  ]
+ }
+}
