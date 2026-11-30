@@ -157,8 +157,7 @@ def run_quarter(job):
     kwargs = dict(grid_context_provider=SealedGridContextProvider(nifty, vix),
                   real_plant_dcs=CentralPlantMasterDCS(total_capital=int(STARTING_EQUITY), db_path=":memory:"),
                   plant_control_mode="PAPER_APPLY", closed_loop_mode="active_paper", telemetry_mode="compact",
-                  governor_authority="full", starting_equity=STARTING_EQUITY,
-                  **job.get("engine_options", {}))
+                  governor_authority="full", starting_equity=STARTING_EQUITY)
     symbols = sorted(data)
     if mode == "r7":
         from revision7_avr import Revision7Engine
@@ -201,8 +200,6 @@ def run_quarter(job):
         "orders": {"entries": report.get("orders_submitted"), "exits": report.get("exit_orders_submitted"),
                    "fills": report.get("fills")},
         "exit_reasons": exits, "nifty_buy_and_hold_return": nifty_return,
-        "engine_options": job.get("engine_options", {}),
-        "cost_recovery_holds": getattr(engine, "_cost_recovery_holds", None),
         "trades_sha256": _dig(trades), "seconds": round(time.time() - t0, 1),
         "data_identity": {s: _dig([str(f["timestamp"].iloc[0]), str(f["timestamp"].iloc[-1]), len(f),
                                    float(f["close"].sum())]) for s, f in sorted(data.items())},
@@ -257,10 +254,7 @@ def main() -> int:
     p.add_argument("--quarters", default="ALL", help="window labels to run (e.g. 2026Q2 or 2026M05), or ALL")
     p.add_argument("--period", choices=["quarter", "month"], default="quarter")
     p.add_argument("--day", help="run one trading day only (YYYY-MM-DD) as a single window")
-    p.add_argument("--no-plant-avr-sizing", action="store_true",
-                   help="plant AVR admits/rejects but does not size (risk sizing and caps decide)")
-    p.add_argument("--cost-recovery-multiple", type=float, default=None,
-                   help="hold discretionary exits until gross gain >= this x round-trip cost (default: off)")
+    p.add_argument("--to-day", help="with --day: run --day..--to-day (inclusive) as one continuous window")
     p.add_argument("--warmup", type=int, default=60)
     p.add_argument("--synthetic", action="store_true")
     p.add_argument("--synthetic-bars", type=int, default=400)
@@ -268,13 +262,8 @@ def main() -> int:
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     (out / "PREREGISTERED_CRITERIA.json").write_text(json.dumps(PREREGISTERED_CRITERIA, indent=1))
-    engine_options = {}
-    if a.no_plant_avr_sizing:
-        engine_options["plant_avr_sizing"] = False
-    if a.cost_recovery_multiple is not None:
-        engine_options["cost_recovery_exit_multiple"] = a.cost_recovery_multiple
     base = {"warmup": a.warmup, "mode": a.mode, "out": str(out), "synthetic": a.synthetic,
-            "synthetic_bars": a.synthetic_bars, "engine_options": engine_options}
+            "synthetic_bars": a.synthetic_bars}
     if a.synthetic:
         jobs = [{**base, "label": f"SYNTH{i + 1}", "start": None, "end": None, "part": i} for i in range(2)]
         identity = {"source": "SYNTHETIC_SMOKE (seeded) -- not market data, P&L is meaningless"}
@@ -297,9 +286,10 @@ def main() -> int:
         last = max(date.fromisoformat(f.last_timestamp[:10]) for f in manifest.files)
         if a.day:
             d = date.fromisoformat(a.day)
-            if not first <= d <= last:
-                raise SystemExit(f"--day {d} is outside the dataset ({first} to {last})")
-            all_q = [(f"D{d.isoformat()}", d, d)]
+            d2 = date.fromisoformat(a.to_day) if a.to_day else d
+            if not (first <= d <= d2 <= last):
+                raise SystemExit(f"--day {d}..{d2} must be ordered and inside the dataset ({first} to {last})")
+            all_q = [(f"D{d.isoformat()}" + (f"_{d2.isoformat()}" if d2 != d else ""), d, d2)]
         else:
             all_q = (months_between if a.period == "month" else quarters_between)(first, last)
         wanted = None if a.quarters == "ALL" else set(a.quarters.split(","))
@@ -308,7 +298,7 @@ def main() -> int:
         identity = {"source": "FROZEN_NSE_48_1MIN", "manifest_hash": manifest.manifest_hash,
                     "symbols": len(files), "first": str(first), "last": str(last)}
     (out / "RUN_IDENTITY.json").write_text(json.dumps({**identity, "mode": a.mode, "engine": "A",
-                                                        "period": a.period, "engine_options": engine_options,
+                                                        "period": a.period,
                                                         "quarters": [j["label"] for j in jobs]}, indent=1))
     results = []
     # Resume: a window whose result file exists finished in an earlier run; keep it.

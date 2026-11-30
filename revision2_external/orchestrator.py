@@ -159,8 +159,6 @@ class Revision2ExternalEngineOrchestrator:
         real_plant_dcs: Optional[Any] = None,
         paper_journal: Optional[Any] = None,
         governor_authority: str = "advisory",
-        cost_recovery_exit_multiple: Optional[float] = None,
-        plant_avr_sizing: bool = True,
         final_exit_authority: bool = False,
         plant_engine_mode: str = ENGINE_A,
         governor_position_mode: str = "legacy",
@@ -515,22 +513,6 @@ class Revision2ExternalEngineOrchestrator:
         # Governor authority: registry-owned Mark V gate and causal market telemetry.  Telemetry
         # and bay exhaust spread are measured once per portfolio timestamp (one owner each).
         self.governor_authority = governor_authority
-        # Optional cost-recovery hold (None = off): a DISCRETIONARY governor exit is held back
-        # until the position's gross gain covers this multiple of its estimated round-trip cost.
-        # Protective exits (stop, target, max hold, drawdown/velocity/session limiters, exhaust
-        # trip, session square-off, safety gates) are never held back.
-        if cost_recovery_exit_multiple is not None and not (
-                math.isfinite(float(cost_recovery_exit_multiple)) and float(cost_recovery_exit_multiple) > 0.0):
-            raise ValueError("cost_recovery_exit_multiple must be a positive number or None")
-        self.cost_recovery_exit_multiple = (None if cost_recovery_exit_multiple is None
-                                            else float(cost_recovery_exit_multiple))
-        self._cost_recovery_holds = 0
-        # plant_avr_sizing=False: the plant AVR still admits or rejects the entry, but its lot
-        # no longer sizes it; risk sizing, the rupee loss cap, the per-symbol exposure cap and
-        # the bay's capital headroom (all applied before or here) remain the size limits.
-        if type(plant_avr_sizing) is not bool:
-            raise ValueError("plant_avr_sizing must be a bool")
-        self.plant_avr_sizing = plant_avr_sizing
         # Explicit research opt-in.  The default preserves the sealed baseline: the
         # final execution controller remains telemetry-only unless enabled by a caller.
         self.final_exit_authority = bool(final_exit_authority)
@@ -1139,8 +1121,7 @@ class Revision2ExternalEngineOrchestrator:
                                for s, t in self.open_trades.items() if _R5_SYMBOL_TO_BAY.get(s) == bay.bay_id)
             headroom = max(0.0, float(bay.effective_allocation) - bay_notional)
             fsr = float(governor_entry.get("size_multiplier", 1.0)) if self._governor_full else 1.0
-            sized_by = int(result["quantity"]) if self.plant_avr_sizing else int(quantity)
-            plant_quantity = int(math.floor(min(sized_by, math.floor(headroom / price)) * fsr))
+            plant_quantity = int(math.floor(min(int(result["quantity"]), math.floor(headroom / price)) * fsr))
             allowed = max(0, plant_quantity)
             detail = {"avr_quantity": int(result["quantity"]), "bay_headroom_notional": headroom,
                       "bay_open_notional": bay_notional, "fsr": fsr, "plant_quantity": allowed}
@@ -1392,22 +1373,6 @@ class Revision2ExternalEngineOrchestrator:
         })
         if not self._governor_full:
             return result
-        if result["action"] == "EXIT" and self.cost_recovery_exit_multiple is not None and str(result["reason"]) in (
-                "FSR_BELOW_EXIT:FSRN", "FSRN_SUSTAINED_DETERIORATION", "GOVERNOR_Z_EXIT"):
-            close = float(bar["close"])
-            quantity = int(trade["quantity"])
-            sign = 1.0 if trade["side"] == "BUY" else -1.0
-            gross = sign * (close - float(trade["entry_price"])) * quantity
-            round_trip = (self._leg_cost(trade["entry_price"], quantity, trade["side"])
-                          + self._leg_cost(close, quantity, "SELL" if trade["side"] == "BUY" else "BUY"))
-            hurdle = self.cost_recovery_exit_multiple * round_trip
-            if gross < hurdle:
-                self._cost_recovery_holds += 1
-                self._record_controller_event("COST_RECOVERY_HOLD", timestamp, symbol, {
-                    "trade_id": trade.get("trade_id"), "deferred_reason": result["reason"],
-                    "gross_pnl": gross, "round_trip_cost": round_trip, "hurdle": hurdle})
-                return {**result, "action": "HOLD", "reason": "COST_RECOVERY_HOLD",
-                        "deferred_exit_reason": result["reason"]}
         if result["action"] == "EXIT":
             trade["controller_exit_pending"] = {
                 "armed_timestamp": str(timestamp), "reason": result["reason"],
