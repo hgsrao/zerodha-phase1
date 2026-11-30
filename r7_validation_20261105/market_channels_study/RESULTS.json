@@ -1,0 +1,119 @@
+{
+ "days": 663,
+ "look_days": 442,
+ "hold_days": 221,
+ "hold_from": "2025-08-07",
+ "base_intraday_mean_bp": -4.4948622600913035,
+ "channels": {
+  "SP500": {
+   "look_corr_intraday": -0.10269013110895922,
+   "look_corr_gap": 0.45522785701950974,
+   "look_intraday_bp_worst20": 12.49915712709133,
+   "look_intraday_bp_best20": -15.875514022488801,
+   "hold_corr_intraday": 0.05501912795219244,
+   "hold_corr_gap": 0.5348433353459622,
+   "hold_intraday_bp_worst20": -6.91010168766719,
+   "hold_intraday_bp_best20": 5.955362483918408
+  },
+  "NASDAQ": {
+   "look_corr_intraday": -0.09253805318172276,
+   "look_corr_gap": 0.4166611339767245,
+   "look_intraday_bp_worst20": 11.778712442967517,
+   "look_intraday_bp_best20": -14.841816736290868,
+   "hold_corr_intraday": 0.03233574475609273,
+   "hold_corr_gap": 0.47253990965810116,
+   "hold_intraday_bp_worst20": -12.209549162821107,
+   "hold_intraday_bp_best20": 4.540000760501181
+  },
+  "US_VIX": {
+   "look_corr_intraday": 0.09037000997783443,
+   "look_corr_gap": -0.38599582564488594,
+   "look_intraday_bp_worst20": -25.229084340506258,
+   "look_intraday_bp_best20": 3.1757842037573685,
+   "hold_corr_intraday": -0.026873144560549667,
+   "hold_corr_gap": -0.5182943116052297,
+   "hold_intraday_bp_worst20": 1.7281292471172929,
+   "hold_intraday_bp_best20": -6.15029184358666
+  },
+  "US10Y": {
+   "look_corr_intraday": -0.030010169160738422,
+   "look_corr_gap": -0.22274438031663213,
+   "look_intraday_bp_worst20": -5.59043655585322,
+   "look_intraday_bp_best20": -4.540872381630833,
+   "hold_corr_intraday": -0.019491913880107136,
+   "hold_corr_gap": -0.2920484969577094,
+   "hold_intraday_bp_worst20": -2.8643215377984728,
+   "hold_intraday_bp_best20": -15.124117133390232
+  },
+  "DXY": {
+   "look_corr_intraday": 0.04744704875700197,
+   "look_corr_gap": -0.26085655651821327,
+   "look_intraday_bp_worst20": -14.8713803926669,
+   "look_intraday_bp_best20": -11.438860091866783,
+   "hold_corr_intraday": -0.14139083919395432,
+   "hold_corr_gap": -0.3188474517300896,
+   "hold_intraday_bp_worst20": 9.852010097457477,
+   "hold_intraday_bp_best20": -13.118576501515745
+  },
+  "BRENT": {
+   "look_corr_intraday": 0.09146395801007406,
+   "look_corr_gap": -0.006561196636861917,
+   "look_intraday_bp_worst20": -10.676720070423777,
+   "look_intraday_bp_best20": 10.639787145544984,
+   "hold_corr_intraday": -0.005473229205234468,
+   "hold_corr_gap": -0.3102519375322245,
+   "hold_intraday_bp_worst20": -17.77537556197815,
+   "hold_intraday_bp_best20": -13.484739319180694
+  },
+  "GOLD": {
+   "look_corr_intraday": 0.0007138125011965061,
+   "look_corr_gap": 0.10875749549160732,
+   "look_intraday_bp_worst20": -1.6651838805817245,
+   "look_intraday_bp_best20": -4.187914587676682,
+   "hold_corr_intraday": -0.04220824792416264,
+   "hold_corr_gap": 0.24278608901110893,
+   "hold_intraday_bp_worst20": -6.884335360816064,
+   "hold_intraday_bp_best20": -12.854053595487784
+  },
+  "USDINR": {
+   "look_corr_intraday": 0.11983393808990864,
+   "look_corr_gap": -0.22919819082347298,
+   "look_intraday_bp_worst20": -15.529169358217512,
+   "look_intraday_bp_best20": 14.6237865033374,
+   "hold_corr_intraday": 0.052593193769664356,
+   "hold_corr_gap": -0.29749296808120335,
+   "hold_intraday_bp_worst20": -9.351870400083095,
+   "hold_intraday_bp_best20": -8.9168365155031
+  },
+  "NIKKEI_gap": {
+   "look_corr_intraday": -0.0533811023975487,
+   "look_corr_gap": 0.43495550677294703,
+   "look_intraday_bp_worst20": 6.057866391899105,
+   "look_intraday_bp_best20": -10.758120977823797,
+   "hold_corr_intraday": 0.057453833924422146,
+   "hold_corr_gap": 0.5585300232359055,
+   "hold_intraday_bp_worst20": -8.86255010593372,
+   "hold_intraday_bp_best20": -2.0573529480737536
+  },
+  "HANG_SENG_gap": {
+   "look_corr_intraday": 0.02224491116120002,
+   "look_corr_gap": 0.4514887392706692,
+   "look_intraday_bp_worst20": 10.349050987007889,
+   "look_intraday_bp_best20": -1.7096902606487212,
+   "hold_corr_intraday": 0.119313595784184,
+   "hold_corr_gap": 0.6329360623478271,
+   "hold_intraday_bp_worst20": -13.960682715777176,
+   "hold_intraday_bp_best20": 4.076122468484558
+  },
+  "SHANGHAI_gap": {
+   "look_corr_intraday": -0.05856991172923415,
+   "look_corr_gap": 0.35459052521859585,
+   "look_intraday_bp_worst20": 4.940214531738256,
+   "look_intraday_bp_best20": -1.4027485259991554,
+   "hold_corr_intraday": 0.020705526587879528,
+   "hold_corr_gap": 0.504130210012563,
+   "hold_intraday_bp_worst20": -4.468814781593199,
+   "hold_intraday_bp_best20": -2.5166466904362395
+  }
+ }
+}
