@@ -253,6 +253,7 @@ def main() -> int:
     p.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) - 1))
     p.add_argument("--quarters", default="ALL", help="window labels to run (e.g. 2026Q2 or 2026M05), or ALL")
     p.add_argument("--period", choices=["quarter", "month"], default="quarter")
+    p.add_argument("--day", help="run one trading day only (YYYY-MM-DD) as a single window")
     p.add_argument("--warmup", type=int, default=60)
     p.add_argument("--synthetic", action="store_true")
     p.add_argument("--synthetic-bars", type=int, default=400)
@@ -282,7 +283,13 @@ def main() -> int:
         require_clean(audits)                                  # whole files, before any quarter
         first = min(date.fromisoformat(f.first_timestamp[:10]) for f in manifest.files)
         last = max(date.fromisoformat(f.last_timestamp[:10]) for f in manifest.files)
-        all_q = (months_between if a.period == "month" else quarters_between)(first, last)
+        if a.day:
+            d = date.fromisoformat(a.day)
+            if not first <= d <= last:
+                raise SystemExit(f"--day {d} is outside the dataset ({first} to {last})")
+            all_q = [(f"D{d.isoformat()}", d, d)]
+        else:
+            all_q = (months_between if a.period == "month" else quarters_between)(first, last)
         wanted = None if a.quarters == "ALL" else set(a.quarters.split(","))
         jobs = [{**base, "label": lab, "start": s, "end": e, "files": files, "grid_manifest": str(a.grid_manifest)}
                 for lab, s, e in all_q if wanted is None or lab in wanted]
