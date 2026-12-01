@@ -1,0 +1,32 @@
+[
+ {
+  "symbol": "BHARTIARTL",
+  "side": "SELL",
+  "entry_price": 1884.7194,
+  "exit_price": 1887.7434,
+  "quantity": 5,
+  "entry_timestamp": "2026-07-24 09:47:00+05:30",
+  "exit_timestamp": "2026-07-24 09:54:00+05:30",
+  "reason": "governor_exit:FSR_BELOW_EXIT:FSRN",
+  "pnl": -15.120000000000573,
+  "costs": 8.665343282999999,
+  "net_pnl": -23.78534328300057,
+  "trade_id": "trade-1",
+  "candidate_id": "candidate-12",
+  "bars_held": 7,
+  "entry_atr": 7.041294573643376,
+  "planned_entry_price": 1884.7194,
+  "planned_stop_price": 1892.4691971039413,
+  "planned_target_price": 1873.094704344088,
+  "mfe_price": 1883.7,
+  "mae_price": 1887.4,
+  "mfe_r": 0.13153892757804822,
+  "mae_r": -0.34589292649182596,
+  "terminal_bar_excursion": "intrabar_order_unknown",
+  "mfe_pre_exit_bar_r": 0.13153892757804822,
+  "mae_pre_exit_bar_r": -0.34589292649182596,
+  "mfe_terminal_inclusive_r": 0.13153892757804822,
+  "mae_terminal_inclusive_r": -0.46202499910339795,
+  "terminal_inclusive_is_ohlc_bound": true
+ }
+]

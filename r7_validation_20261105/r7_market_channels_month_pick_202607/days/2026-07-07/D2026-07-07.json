@@ -1,0 +1,45 @@
+{
+ "quarter": "D2026-07-07",
+ "mode": "r7",
+ "start": "2026-07-07",
+ "end": "2026-07-07",
+ "first_bar": "2026-07-07 09:15:00+05:30",
+ "last_bar": "2026-07-07 15:29:00+05:30",
+ "symbols": 1,
+ "warmed_up_on_own_first_bars_in_window": {},
+ "not_listed_in_window": {},
+ "bars_replayed": 375,
+ "warmup_bars_per_symbol": 60,
+ "trades": 0,
+ "wins": 0,
+ "losses": 0,
+ "gross_pnl": 0.0,
+ "costs": 0,
+ "net_pnl": 0.0,
+ "net_pnl_per_trade": null,
+ "return_on_capital": 0.0,
+ "mtm_max_drawdown_fraction": 0.0,
+ "realized_max_drawdown_fraction": 0.0,
+ "turnover": 0,
+ "orders": {
+  "entries": 0,
+  "exits": 0,
+  "fills": 0
+ },
+ "exit_reasons": {},
+ "nifty_buy_and_hold_return": -0.0023716206960706643,
+ "channels_dir": null,
+ "r7_gate_counts": {
+  "ALLOCATION_NO_DEMAND": 76,
+  "BARS_PROCESSED": 434,
+  "ALLOCATION_FITS": 358,
+  "UPSTREAM_CANDIDATES_RECEIVED": 98,
+  "REJECTED_BEFORE_NATIVE_ADMISSION": 95,
+  "ADMITTED_TO_NATIVE_CANDIDATE_PATH": 3
+ },
+ "trades_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+ "seconds": 24.6,
+ "data_identity": {
+  "ETERNAL": "757592e001a23c7b0cb55c4e443be924cd399512e7282d208e6a70db3350b659"
+ }
+}

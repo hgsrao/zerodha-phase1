@@ -1,0 +1,151 @@
+{
+ "first_trade_day": "2024-07-09",
+ "held_out_from": "2025-12-08",
+ "risk_off_days_fraction": 0.22916666666666666,
+ "benchmark_equal_weight_48": {
+  "full": {
+   "start": "2024-07-09",
+   "end": "2026-08-24",
+   "total_return": 0.08604967531306795,
+   "annualized": 0.03961811735207488,
+   "max_drawdown": 0.1682783963487642,
+   "return_over_drawdown": 0.5113530743110144,
+   "months": 25,
+   "fraction_months_positive": 0.6,
+   "daily_vol_annualized": 0.1361853007445246
+  },
+  "held_out": {
+   "start": "2025-12-08",
+   "end": "2026-08-24",
+   "total_return": 0.004581041708941802,
+   "annualized": 0.006466395009294468,
+   "max_drawdown": 0.125757096096473,
+   "return_over_drawdown": 0.03642769951866185,
+   "months": 8,
+   "fraction_months_positive": 0.625,
+   "daily_vol_annualized": 0.1488552838544879
+  }
+ },
+ "variants": {
+  "A_12_1": {
+   "full": {
+    "start": "2024-07-09",
+    "end": "2026-08-24",
+    "total_return": -0.014219494959376577,
+    "annualized": -0.00671824599643811,
+    "max_drawdown": 0.2961273770961586,
+    "return_over_drawdown": -0.04801817075750891,
+    "months": 25,
+    "fraction_months_positive": 0.68,
+    "daily_vol_annualized": 0.22256681942226306
+   },
+   "held_out": {
+    "start": "2025-12-08",
+    "end": "2026-08-24",
+    "total_return": 0.07048513271470869,
+    "annualized": 0.10081808313695784,
+    "max_drawdown": 0.1460502298532767,
+    "return_over_drawdown": 0.4826088448167363,
+    "months": 8,
+    "fraction_months_positive": 0.75,
+    "daily_vol_annualized": 0.21940635379764717
+   },
+   "trades": 216,
+   "round_trips": 106,
+   "total_costs": 28234.63157756261
+  },
+  "A_12_1_FILTER": {
+   "full": {
+    "start": "2024-07-09",
+    "end": "2026-08-24",
+    "total_return": -0.27113088570695676,
+    "annualized": -0.13830915591561876,
+    "max_drawdown": 0.3973511881500697,
+    "return_over_drawdown": -0.6823457278918651,
+    "months": 25,
+    "fraction_months_positive": 0.44,
+    "daily_vol_annualized": 0.18153785398209737
+   },
+   "held_out": {
+    "start": "2025-12-08",
+    "end": "2026-08-24",
+    "total_return": 0.08131391843140134,
+    "annualized": 0.1165544162623473,
+    "max_drawdown": 0.08939535858786138,
+    "return_over_drawdown": 0.9095988842808067,
+    "months": 8,
+    "fraction_months_positive": 0.5,
+    "daily_vol_annualized": 0.15829545375398824
+   },
+   "trades": 374,
+   "round_trips": 185,
+   "total_costs": 42940.060706186945
+  },
+  "B_3M": {
+   "full": {
+    "start": "2024-07-09",
+    "end": "2026-08-24",
+    "total_return": -0.18167388569686338,
+    "annualized": -0.09005332459469662,
+    "max_drawdown": 0.2510190346698369,
+    "return_over_drawdown": -0.7237454559404924,
+    "months": 25,
+    "fraction_months_positive": 0.56,
+    "daily_vol_annualized": 0.18572126718088858
+   },
+   "held_out": {
+    "start": "2025-12-08",
+    "end": "2026-08-24",
+    "total_return": -0.03367328973644923,
+    "annualized": -0.047156948383030084,
+    "max_drawdown": 0.18622112986325604,
+    "return_over_drawdown": -0.18082421560418976,
+    "months": 8,
+    "fraction_months_positive": 0.625,
+    "daily_vol_annualized": 0.19596553085571705
+   },
+   "trades": 482,
+   "round_trips": 239,
+   "total_costs": 91542.99190005899
+  },
+  "B_3M_FILTER": {
+   "full": {
+    "start": "2024-07-09",
+    "end": "2026-08-24",
+    "total_return": -0.3999452526132168,
+    "annualized": -0.21368199824692613,
+    "max_drawdown": 0.40645236134332013,
+    "return_over_drawdown": -0.9839904762550833,
+    "months": 25,
+    "fraction_months_positive": 0.36,
+    "daily_vol_annualized": 0.1523817399972534
+   },
+   "held_out": {
+    "start": "2025-12-08",
+    "end": "2026-08-24",
+    "total_return": -0.128444559754066,
+    "annualized": -0.1762372600732227,
+    "max_drawdown": 0.17406654117004103,
+    "return_over_drawdown": -0.7379049350362622,
+    "months": 8,
+    "fraction_months_positive": 0.25,
+    "daily_vol_annualized": 0.13880072346202152
+   },
+   "trades": 592,
+   "round_trips": 294,
+   "total_costs": 98268.1474267951
+  }
+ },
+ "primary_checks": {
+  "net_total_return_positive": false,
+  "beats_equal_weight_48_buy_and_hold": false,
+  "max_drawdown_within_limit": false,
+  "months_positive_enough": true,
+  "held_out_last_third_net_positive": true
+ },
+ "primary_verdict": "FAIL",
+ "filter_useful": {
+  "A": true,
+  "B": false
+ }
+}

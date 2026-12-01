@@ -1,0 +1,18 @@
+{
+ "fixed_before_any_result": true,
+ "variant": "INDIA_SCORE_3D: score = mean cross-sectional rank of delivery_pct_z and -(previous-day return), both from D-1 reports; top 4 equal slots; re-ranked every 3 sessions at the open; CNC costs",
+ "criteria": {
+  "net_total_return_positive": true,
+  "beats_equal_weight_48_buy_and_hold": true,
+  "max_drawdown_at_most": 0.2,
+  "fraction_of_months_positive_at_least": 0.55,
+  "held_out_last_third_net_positive": true
+ },
+ "caveats": [
+  "the two inputs were chosen from 15 signals on this data (both periods agreed)",
+  "48 stocks are today's index members (survivorship bias)"
+ ],
+ "keep_rank": 12,
+ "hold_days": 5,
+ "smooth": 3
+}

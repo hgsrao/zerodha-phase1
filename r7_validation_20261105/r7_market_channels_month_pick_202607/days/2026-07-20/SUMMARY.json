@@ -1,0 +1,84 @@
+{
+ "status": "INCONCLUSIVE",
+ "checks": {
+  "total_net_pnl_positive": false,
+  "fraction_of_quarters_net_positive": false,
+  "average_net_pnl_per_trade_positive": false,
+  "worst_quarter_mtm_drawdown_within_limit": true,
+  "last_four_quarters_combined_net_positive": false
+ },
+ "total_trades": 0,
+ "total_net_pnl": 0.0,
+ "total_gross_pnl": 0.0,
+ "total_costs": 0,
+ "quarters_net_positive": 0,
+ "quarters": 1,
+ "windows": 1,
+ "net_pnl_by_quarter": {
+  "D2026-07-20": 0.0
+ },
+ "last_four_quarters_net": 0.0,
+ "net_pnl_per_trade": null,
+ "worst_quarter_mtm_drawdown_fraction": 0.0,
+ "criteria": {
+  "minimum_total_trades": 30,
+  "total_net_pnl_positive": true,
+  "minimum_fraction_of_quarters_net_positive": 0.6,
+  "average_net_pnl_per_trade_positive": true,
+  "maximum_quarter_mtm_drawdown_fraction": 0.1,
+  "last_four_quarters_combined_net_positive": true,
+  "verdict_rule": "INCONCLUSIVE if total trades < minimum_total_trades; otherwise PASS only if every other criterion holds, else FAIL. Nifty buy-and-hold is reported, not a criterion."
+ },
+ "identity": {
+  "source": "FROZEN_NSE_48_1MIN",
+  "manifest_hash": "f724074ca45eb9380ba6e7cf18ae1da4d9c9d48be0cf78ca51b0faa8d8d8ff16",
+  "symbols": 1,
+  "first": "2023-07-03",
+  "last": "2026-08-24"
+ },
+ "mode": "r7",
+ "per_quarter": [
+  {
+   "quarter": "D2026-07-20",
+   "mode": "r7",
+   "start": "2026-07-20",
+   "end": "2026-07-20",
+   "first_bar": "2026-07-20 09:15:00+05:30",
+   "last_bar": "2026-07-20 15:29:00+05:30",
+   "symbols": 1,
+   "warmed_up_on_own_first_bars_in_window": {},
+   "not_listed_in_window": {},
+   "bars_replayed": 375,
+   "warmup_bars_per_symbol": 60,
+   "trades": 0,
+   "wins": 0,
+   "losses": 0,
+   "gross_pnl": 0.0,
+   "costs": 0,
+   "net_pnl": 0.0,
+   "net_pnl_per_trade": null,
+   "return_on_capital": 0.0,
+   "mtm_max_drawdown_fraction": 0.0,
+   "realized_max_drawdown_fraction": 0.0,
+   "turnover": 0,
+   "orders": {
+    "entries": 0,
+    "exits": 0,
+    "fills": 0
+   },
+   "exit_reasons": {},
+   "nifty_buy_and_hold_return": 0.0019200800274474794,
+   "channels_dir": null,
+   "r7_gate_counts": {
+    "ALLOCATION_NO_DEMAND": 76,
+    "BARS_PROCESSED": 434,
+    "ALLOCATION_FITS": 358
+   },
+   "trades_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "seconds": 21.6,
+   "data_identity": {
+    "SHRIRAMFIN": "b1d42360c980082131619ffb4a58904c6664963f784495477bdacfbb0582d847"
+   }
+  }
+ ]
+}

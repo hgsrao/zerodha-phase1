@@ -1,0 +1,15 @@
+{
+ "fixed_before_any_result": true,
+ "variant": "V11_MONTHLY_12_1: rank by close[t-252]->close[t-21]; top 4 equal slots; rebalance on the first session of each calendar month at the open; held names kept while still in the top 4; no filter",
+ "criteria": {
+  "net_total_return_positive": true,
+  "beats_equal_weight_48_buy_and_hold": true,
+  "max_drawdown_at_most": 0.2,
+  "fraction_of_months_positive_at_least": 0.55,
+  "held_out_last_third_net_positive": true
+ },
+ "caveats": [
+  "48 stocks are today's index members (survivorship bias)",
+  "V11 itself was researched on 2023-2026 data that overlaps this sample"
+ ]
+}

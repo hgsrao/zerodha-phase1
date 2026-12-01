@@ -1,0 +1,24 @@
+{
+ "fixed_before_any_result": true,
+ "primary_variant": "A_12_1",
+ "variants": {
+  "A_12_1": "rank by return close[t-252]->close[t-21] (Jegadeesh-Titman 12-1, as in V11); top 4; re-ranked every 3 sessions; a held name is kept while it stays in the top 4",
+  "A_12_1_FILTER": "A_12_1, but on a risk-off morning at a re-rank, hold cash for that 3-session period",
+  "B_3M": "rank by close[t-63]->close[t-5] (3-month, 1-week skip); otherwise as A (exploratory)",
+  "B_3M_FILTER": "B_3M with the risk-off filter (exploratory)"
+ },
+ "risk_off_definition": "any of: S&P 500 previous US session <= -1.0%; US VIX change >= +2.0 points; Brent previous day >= +3.0%; USD/INR previous day >= +0.5% (rupee weaker)",
+ "criteria_for_primary": {
+  "net_total_return_positive": true,
+  "beats_equal_weight_48_buy_and_hold": true,
+  "max_drawdown_at_most": 0.2,
+  "fraction_of_months_positive_at_least": 0.55,
+  "held_out_last_third_net_positive": true
+ },
+ "filter_judged_useful_only_if": "in the held-out last third the FILTER variant has both a smaller max drawdown and a higher return/drawdown ratio than its unfiltered twin",
+ "caveats": [
+  "48 stocks are today's index members (survivorship bias)",
+  "V11 itself was researched on 2023-2026 data that overlaps this sample",
+  "4 variants are run; only the primary is judged against the criteria"
+ ]
+}

@@ -1,0 +1,32 @@
+[
+ {
+  "symbol": "CIPLA",
+  "side": "SELL",
+  "entry_price": 1425.3429,
+  "exit_price": 1428.3138,
+  "quantity": 14,
+  "entry_timestamp": "2026-07-21 10:50:00+05:30",
+  "exit_timestamp": "2026-07-21 10:56:00+05:30",
+  "reason": "governor_exit:GOVERNOR_PATH_ERROR",
+  "pnl": -41.59259999999722,
+  "costs": 18.3523744761,
+  "net_pnl": -59.944974476097215,
+  "trade_id": "trade-1",
+  "candidate_id": "candidate-618",
+  "bars_held": 6,
+  "entry_atr": 8.40069306930665,
+  "planned_entry_price": 1425.3429,
+  "planned_stop_price": 1435.208099038827,
+  "planned_target_price": 1410.54510144176,
+  "mfe_price": 1425.0,
+  "mae_price": 1427.7,
+  "mfe_r": 0.034758548575708856,
+  "mae_r": -0.23893081028806545,
+  "terminal_bar_excursion": "intrabar_order_unknown",
+  "mfe_pre_exit_bar_r": 0.034758548575708856,
+  "mae_pre_exit_bar_r": -0.23893081028806545,
+  "mfe_terminal_inclusive_r": 0.034758548575708856,
+  "mae_terminal_inclusive_r": -0.28961402489246724,
+  "terminal_inclusive_is_ohlc_bound": true
+ }
+]

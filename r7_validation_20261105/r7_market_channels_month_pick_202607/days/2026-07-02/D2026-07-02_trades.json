@@ -1,0 +1,32 @@
+[
+ {
+  "symbol": "SBILIFE",
+  "side": "SELL",
+  "entry_price": 1775.6515,
+  "exit_price": 1778.6889,
+  "quantity": 9,
+  "entry_timestamp": "2026-07-02 10:18:00+05:30",
+  "exit_timestamp": "2026-07-02 10:21:00+05:30",
+  "reason": "governor_exit:GOVERNOR_PATH_ERROR",
+  "pnl": -27.336600000001454,
+  "costs": 14.6955576492,
+  "net_pnl": -42.03215764920145,
+  "trade_id": "trade-1",
+  "candidate_id": "candidate-2",
+  "bars_held": 3,
+  "entry_atr": 9.320657093482621,
+  "planned_entry_price": 1775.6515,
+  "planned_stop_price": 1786.1125732453888,
+  "planned_target_price": 1759.9598901319166,
+  "mfe_price": 1775.6515,
+  "mae_price": 1779.4,
+  "mfe_r": 0.0,
+  "mae_r": -0.358328434575529,
+  "terminal_bar_excursion": "intrabar_order_unknown",
+  "mfe_pre_exit_bar_r": 0.0,
+  "mae_pre_exit_bar_r": -0.358328434575529,
+  "mfe_terminal_inclusive_r": -0.0,
+  "mae_terminal_inclusive_r": -0.358328434575529,
+  "terminal_inclusive_is_ohlc_bound": true
+ }
+]

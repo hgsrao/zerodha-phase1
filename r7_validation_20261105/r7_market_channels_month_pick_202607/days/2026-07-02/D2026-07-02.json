@@ -1,0 +1,50 @@
+{
+ "quarter": "D2026-07-02",
+ "mode": "r7",
+ "start": "2026-07-02",
+ "end": "2026-07-02",
+ "first_bar": "2026-07-02 09:15:00+05:30",
+ "last_bar": "2026-07-02 15:29:00+05:30",
+ "symbols": 1,
+ "warmed_up_on_own_first_bars_in_window": {},
+ "not_listed_in_window": {},
+ "bars_replayed": 375,
+ "warmup_bars_per_symbol": 60,
+ "trades": 1,
+ "wins": 0,
+ "losses": 1,
+ "gross_pnl": -27.336600000001454,
+ "costs": 14.6955576492,
+ "net_pnl": -42.03215764920145,
+ "net_pnl_per_trade": -42.03215764920145,
+ "return_on_capital": -4.203215764920145e-05,
+ "mtm_max_drawdown_fraction": 4.203215764928609e-05,
+ "realized_max_drawdown_fraction": 4.203215764928609e-05,
+ "turnover": 31989.0636,
+ "orders": {
+  "entries": 1,
+  "exits": 1,
+  "fills": 1
+ },
+ "exit_reasons": {
+  "governor_exit:GOVERNOR_PATH_ERROR": 1
+ },
+ "nifty_buy_and_hold_return": 0.002689571223868814,
+ "channels_dir": null,
+ "r7_gate_counts": {
+  "ALLOCATION_NO_DEMAND": 80,
+  "BARS_PROCESSED": 434,
+  "ALLOCATION_FITS": 354,
+  "UPSTREAM_CANDIDATES_RECEIVED": 3,
+  "ADMITTED_TO_NATIVE_CANDIDATE_PATH": 3,
+  "CANDIDATES_RECEIVED": 2,
+  "ADMITTED_BY_R7_PULSE": 2,
+  "REJECTED_BY_NATIVE_PLANT_GATE": 1,
+  "ADMITTED_BY_NATIVE_PLANT_GATE": 1
+ },
+ "trades_sha256": "26caf2f722247848ec0d0e04e80967db879f92ccceb5750a84ac5e577ad73ade",
+ "seconds": 22.6,
+ "data_identity": {
+  "SBILIFE": "065a2d94a2114c06c1aedd8bfbd2570df9d8daef3f2f32839d6ff57820882cf2"
+ }
+}

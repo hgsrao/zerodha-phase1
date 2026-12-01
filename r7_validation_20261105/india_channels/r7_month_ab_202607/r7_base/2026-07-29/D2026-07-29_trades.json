@@ -1,0 +1,32 @@
+[
+ {
+  "symbol": "ADANIPORTS",
+  "side": "SELL",
+  "entry_price": 1732.1842,
+  "exit_price": 1724.164,
+  "quantity": 9,
+  "entry_timestamp": "2026-07-29 13:11:00+05:30",
+  "exit_timestamp": "2026-07-29 13:11:00+05:30",
+  "reason": "target",
+  "pnl": 72.18179999999938,
+  "costs": 14.302750706099998,
+  "net_pnl": 57.879049293899385,
+  "trade_id": "trade-1",
+  "candidate_id": "candidate-958",
+  "bars_held": 0,
+  "entry_atr": 5.095238982205197,
+  "planned_entry_price": 1732.1842,
+  "planned_stop_price": 1738.1054463522864,
+  "planned_target_price": 1723.30233047157,
+  "mfe_price": 1732.1842,
+  "mae_price": 1732.1842,
+  "mfe_r": 0.0,
+  "mae_r": 0.0,
+  "terminal_bar_excursion": "intrabar_order_unknown",
+  "mfe_pre_exit_bar_r": 0.0,
+  "mae_pre_exit_bar_r": 0.0,
+  "mfe_terminal_inclusive_r": 1.7030536140598085,
+  "mae_terminal_inclusive_r": -0.37421175681105223,
+  "terminal_inclusive_is_ohlc_bound": true
+ }
+]
