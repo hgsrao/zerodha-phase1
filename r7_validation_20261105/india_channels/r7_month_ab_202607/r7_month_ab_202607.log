@@ -1,0 +1,51 @@
+done 2026-07-01 r7_base
+done 2026-07-01 r7_score
+done 2026-07-02 r7_base
+done 2026-07-02 r7_score
+done 2026-07-03 r7_base
+done 2026-07-03 r7_score
+done 2026-07-06 r7_base
+done 2026-07-06 r7_score
+done 2026-07-07 r7_base
+done 2026-07-07 r7_score
+done 2026-07-08 r7_base
+done 2026-07-08 r7_score
+done 2026-07-09 r7_base
+done 2026-07-09 r7_score
+done 2026-07-10 r7_base
+done 2026-07-10 r7_score
+done 2026-07-13 r7_base
+done 2026-07-13 r7_score
+done 2026-07-14 r7_base
+done 2026-07-14 r7_score
+done 2026-07-15 r7_base
+done 2026-07-15 r7_score
+done 2026-07-16 r7_base
+done 2026-07-16 r7_score
+done 2026-07-17 r7_base
+done 2026-07-17 r7_score
+done 2026-07-20 r7_base
+done 2026-07-20 r7_score
+done 2026-07-21 r7_base
+done 2026-07-21 r7_score
+done 2026-07-22 r7_base
+done 2026-07-22 r7_score
+done 2026-07-23 r7_base
+done 2026-07-23 r7_score
+done 2026-07-24 r7_base
+done 2026-07-24 r7_score
+done 2026-07-27 r7_base
+done 2026-07-27 r7_score
+done 2026-07-28 r7_base
+done 2026-07-28 r7_score
+done 2026-07-29 r7_base
+done 2026-07-29 r7_score
+done 2026-07-30 r7_base
+done 2026-07-30 r7_score
+done 2026-07-31 r7_base
+done 2026-07-31 r7_score
+          trades  wins    gross    costs      net  rejected_by_score  admitted_by_score
+arm                                                                                    
+r7_base       76     7 -2110.20  1535.88 -3646.08                  0                  0
+r7_score      32     5  -598.48   691.90 -1290.38               2965               1256
+days positive: {'r7_base': 1, 'r7_score': 1} | days with trades: {'r7_base': 22, 'r7_score': 19}

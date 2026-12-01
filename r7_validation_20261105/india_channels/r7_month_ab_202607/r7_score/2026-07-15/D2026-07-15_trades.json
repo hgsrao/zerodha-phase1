@@ -1,0 +1,32 @@
+[
+ {
+  "symbol": "AXISBANK",
+  "side": "SELL",
+  "entry_price": 1321.8044,
+  "exit_price": 1323.8616,
+  "quantity": 26,
+  "entry_timestamp": "2026-07-15 12:22:00+05:30",
+  "exit_timestamp": "2026-07-15 12:35:00+05:30",
+  "reason": "governor_exit:FSR_BELOW_EXIT:FSRN",
+  "pnl": -53.48719999999912,
+  "costs": 31.601085802,
+  "net_pnl": -85.08828580199912,
+  "trade_id": "trade-1",
+  "candidate_id": "candidate-618",
+  "bars_held": 13,
+  "entry_atr": 3.9481613292637934,
+  "planned_entry_price": 1321.8044,
+  "planned_stop_price": 1326.4434973795283,
+  "planned_target_price": 1314.8457539307074,
+  "mfe_price": 1318.3,
+  "mae_price": 1324.5,
+  "mfe_r": 0.755405569942225,
+  "mae_r": -0.5810613098779399,
+  "terminal_bar_excursion": "intrabar_order_unknown",
+  "mfe_pre_exit_bar_r": 0.755405569942225,
+  "mae_pre_exit_bar_r": -0.5810613098779399,
+  "mfe_terminal_inclusive_r": 0.755405569942225,
+  "mae_terminal_inclusive_r": -0.5810613098779399,
+  "terminal_inclusive_is_ohlc_bound": true
+ }
+]
