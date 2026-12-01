@@ -169,6 +169,12 @@ def run_quarter(job):
             scores, _ = channel_scores(job["channels_dir"], days)
             extra = {"r7_channel_scores": {str(d.date()): float(v) for d, v in scores.dropna().items()},
                      "r7_channel_weight": float(job.get("channel_weight", 0.5))}
+        if job.get("stock_score_csv"):
+            sc = pd.read_csv(job["stock_score_csv"], index_col=0, parse_dates=True)
+            days = {str(t.date()) for f in data.values() for t in f["timestamp"]}
+            sc = sc[[str(d.date()) in days for d in sc.index]]
+            extra["r7_stock_scores"] = {str(d.date()): row.dropna().to_dict() for d, row in sc.iterrows()}
+            extra["r7_stock_gate"] = float(job.get("stock_gate", 0.2))
         engine = Revision7Engine(symbols, r7_configs=default_configs(symbols), **extra, **kwargs)
     else:
         engine = Revision2ExternalEngineOrchestrator(symbols, **kwargs)
@@ -267,6 +273,8 @@ def main() -> int:
     p.add_argument("--channels", help="--mode r7 only: market-channel CSV dir; blends the pre-open channel score into R7")
     p.add_argument("--channel-weight", type=float, default=0.5)
     p.add_argument("--symbols", default="ALL", help="comma-separated subset of the frozen universe, or ALL")
+    p.add_argument("--stock-score-csv", help="--mode r7 only: per-(date, stock) pre-open score CSV for the R7 entry gate")
+    p.add_argument("--stock-gate", type=float, default=0.2)
     p.add_argument("--warmup", type=int, default=60)
     p.add_argument("--synthetic", action="store_true")
     p.add_argument("--synthetic-bars", type=int, default=400)
@@ -277,7 +285,8 @@ def main() -> int:
     if a.channels and a.mode != "r7":
         raise SystemExit("--channels applies to --mode r7 only")
     base = {"warmup": a.warmup, "mode": a.mode, "out": str(out), "synthetic": a.synthetic,
-            "synthetic_bars": a.synthetic_bars, "channels_dir": a.channels, "channel_weight": a.channel_weight}
+            "synthetic_bars": a.synthetic_bars, "channels_dir": a.channels, "channel_weight": a.channel_weight,
+            "stock_score_csv": a.stock_score_csv, "stock_gate": a.stock_gate}
     if a.synthetic:
         jobs = [{**base, "label": f"SYNTH{i + 1}", "start": None, "end": None, "part": i} for i in range(2)]
         identity = {"source": "SYNTHETIC_SMOKE (seeded) -- not market data, P&L is meaningless"}

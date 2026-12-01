@@ -84,7 +84,8 @@ def risk_off_flags(channels_dir, dates):
     return flag.fillna(False), pd.DataFrame({"sp500": sp, "vix_chg": vix, "brent": brent, "usdinr": inr})
 
 
-def run_variant(opens, closes, lookback, skip, use_filter, risk_off, monthly=False, score=None, keep_rank=None):
+def run_variant(opens, closes, lookback, skip, use_filter, risk_off, monthly=False, score=None, keep_rank=None,
+                hold_days=HOLD_DAYS):
     dates = closes.index
     equity_curve, trades, cash = [], [], CAPITAL
     holdings = {}          # sym -> shares
@@ -93,7 +94,7 @@ def run_variant(opens, closes, lookback, skip, use_filter, risk_off, monthly=Fal
     for i, day in enumerate(dates):
         due = (i >= lookback + 1 and (i == lookback + 1 or day.month != dates[i - 1].month)) if monthly else i >= next_rank_i
         if due:
-            next_rank_i = i + HOLD_DAYS
+            next_rank_i = i + hold_days
             past = closes.iloc[:i]                       # closes up to D-1 only
             if score is not None:                        # pre-open score for D (built from D-1 reports)
                 mom = score.loc[day].dropna() if day in score.index else pd.Series(dtype=float)
@@ -162,6 +163,8 @@ def main():
     p.add_argument("--channels", required=True)
     p.add_argument("--out", required=True)
     p.add_argument("--score-csv", help="rank by this pre-open per-(date, stock) score instead of momentum")
+    p.add_argument("--hold-days", type=int, default=HOLD_DAYS, help="sessions between re-ranks")
+    p.add_argument("--smooth", type=int, default=1, help="with --score-csv: average the score over this many sessions")
     p.add_argument("--keep-rank", type=int, default=None,
                    help="with --score-csv: keep a holding while it ranks within this many (turnover control)")
     p.add_argument("--v11-monthly", action="store_true",
@@ -228,15 +231,19 @@ SCORE_PREREGISTERED = {
 
 
 def run_score(a, out):
-    (out / "PREREGISTERED.json").write_text(json.dumps({**SCORE_PREREGISTERED, "keep_rank": a.keep_rank}, indent=1))
+    (out / "PREREGISTERED.json").write_text(json.dumps({**SCORE_PREREGISTERED, "keep_rank": a.keep_rank, "hold_days": a.hold_days,
+                                                           "smooth": a.smooth}, indent=1))
     opens, closes = daily_bars(a.frozen)
     score = pd.read_csv(a.score_csv, index_col=0, parse_dates=True).reindex(closes.index)
+    if a.smooth > 1:                                       # each day's value uses only that day and earlier
+        score = score.rolling(a.smooth, min_periods=a.smooth).mean()
     no_filter = pd.Series(False, index=closes.index)
     first_trade = closes.index[22]                         # 20-day delivery baseline + 1 lag available
     span = closes.index[closes.index >= first_trade]
     hold_from = span[int(len(span) * 2 / 3)]
     ew = (closes[closes.index >= first_trade] / closes[closes.index >= first_trade].iloc[0]).mean(axis=1) * CAPITAL
-    eq, trades, costs = run_variant(opens, closes, 21, 0, False, no_filter, score=score, keep_rank=a.keep_rank)
+    eq, trades, costs = run_variant(opens, closes, 21, 0, False, no_filter, score=score, keep_rank=a.keep_rank,
+                                    hold_days=a.hold_days)
     eq = eq[eq.index >= first_trade]
     pd.DataFrame(trades).to_csv(out / "INDIA_SCORE_trades.csv", index=False)
     eq.to_csv(out / "INDIA_SCORE_equity.csv", header=["equity"])

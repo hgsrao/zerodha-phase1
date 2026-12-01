@@ -44,7 +44,7 @@ class R7EngineMixin:
     def __init__(self, *args, r7_configs, r7_dispatch_scale=0.01,
                  r7_allow_native_shorts=True, r7_decision_log_path=None,
                  r7_decision_memory=5000, r7_adaptation_mode='off', r7_channel_scores=None,
-                 r7_channel_weight=0.5, **kwargs):
+                 r7_channel_weight=0.5, r7_stock_scores=None, r7_stock_gate=0.2, **kwargs):
         # Configs are explicit: selecting one symbol must not reallocate its entire bay.
         configs = {c.symbol: c for c in r7_configs}
         if len(configs) != len(r7_configs) or not configs or sum(c.budget_fraction for c in configs.values()) > 1 + 1e-12:
@@ -99,6 +99,16 @@ class R7EngineMixin:
                 raise ValueError('r7_channel_weight must be in (0, 1]')
             r7_channel_scores = {str(k)[:10]: clamp(number(float(v))) for k, v in dict(r7_channel_scores).items()}
         self.r7_channel_scores = r7_channel_scores
+        # Optional pre-open per-stock score {date: {symbol: score in [-1, 1]}} built from D-1 reports.
+        # Gate: a long needs score >= gate, a short needs score <= -gate; no score means no entry.
+        if r7_stock_scores is not None:
+            r7_stock_gate = number(r7_stock_gate)
+            if not 0.0 <= r7_stock_gate < 1.0:
+                raise ValueError('r7_stock_gate must be in [0, 1)')
+            r7_stock_scores = {str(d)[:10]: {str(k): float(v) for k, v in dict(m).items() if v == v}
+                               for d, m in dict(r7_stock_scores).items()}
+        self.r7_stock_scores = r7_stock_scores
+        self.r7_stock_gate = r7_stock_gate
         self.r7_channel_weight = r7_channel_weight
         self.r7_adaptation = R7DynamicParameterAdapter(self.r7_adaptation_mode)
         self.r7_adaptation_enabled = self.r7_adaptation_mode != 'off'
@@ -462,6 +472,12 @@ class R7EngineMixin:
             self.r7_gate_counts['REJECTED_BY_R7_PULSE'] += 1
             return 0
         self.r7_gate_counts['ADMITTED_BY_R7_PULSE'] += 1
+        if self.r7_stock_scores is not None:
+            score = self.r7_stock_scores.get(str(timestamp)[:10], {}).get(symbol)
+            if score is None or (side == 'BUY' and score < self.r7_stock_gate) or (side == 'SELL' and score > -self.r7_stock_gate):
+                self.r7_gate_counts['REJECTED_BY_STOCK_SCORE'] += 1
+                return 0
+            self.r7_gate_counts['ADMITTED_BY_STOCK_SCORE'] += 1
         native = int(super()._plant_entry_gate(symbol, timestamp, side, quantity, price, bar,
                                               candidate_id, governor_entry))
         self.r7_gate_counts['ADMITTED_BY_NATIVE_PLANT_GATE' if native > 0 else 'REJECTED_BY_NATIVE_PLANT_GATE'] += 1
